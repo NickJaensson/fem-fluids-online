@@ -68,7 +68,7 @@ however, these will not be considered in the theory, only in practical applicati
 Domain $\Omega$ with boundary $\Gamma=\Gamma_\text{D}\cup\Gamma_{\text{N}}$, outwardly directed unit normal vector $\vek n$ on $\Gamma$, imposed velocity $\vek u_\text{D}$ on $\Gamma_\text{D}$ and imposed traction vector $\vek t_\text{N}$ on the Neumann boundary.
 ```
 
-In order to obtain a unique solution for the velocity $\vek u$, the boundary $\Gamma_\text{D}$ should have a finite size. Otherwise, ``rigid translational and rotational modes'' would lead to a singular system. On the other hand, the quite common case of the whole boundary $\Gamma$ being Dirichlet ($\Gamma_\text{N}$ is absent) leads to a pressure field $p$ that is only unique up a constant. This constant (level) can be specified by an additional condition, such as specifying the pressure in a single point or imposing that
+In order to obtain a unique solution for the velocity $\vek u$, the boundary $\Gamma_\text{D}$ should have a finite size. Otherwise, “rigid translational and rotational modes” would lead to a singular system. On the other hand, the quite common case of the whole boundary $\Gamma$ being Dirichlet ($\Gamma_\text{N}$ is absent) leads to a pressure field $p$ that is only unique up a constant. This constant (level) can be specified by an additional condition, such as specifying the pressure in a single point or imposing that
 
 $$
    \int_\Omega p \,d\Omega = 0
@@ -82,7 +82,7 @@ $$
 $$ (eq4-chap3)
 
 Specifying that the flowrate through the boundary $\Gamma$, as imposed by $\vek u_\text{D}$, needs to be zero. Or in other words: the inflow must be equal to outflow. There can be no storage inside the domain $\Omega$.
-Obviously, no solution exists if $\vek u_\text{D}$ does not fulfill the compatibility condition Equation {eq4-chap3}.
+Obviously, no solution exists if $\vek u_\text{D}$ does not fulfill the compatibility condition Equation {eq}`eq4-chap3`.
 
 ````{exercise}
 :label: ex:3.1
@@ -117,7 +117,7 @@ for all test functions $\vek v\in \vek V$ and $q\in Q$. We have denoted the func
 :class: note
 
 The procedure above for deriving a weak form is also known as the method of weighted residuals (see [Remark 2.9](#Remark:2.9)). 
-The residual, i.e. the left-hand side minus the right-hand side,  is multiplied with a test function and integrated over the domain. Using the notation of [Remark 2.1](#Remark:2.8), Equation {eq}`eq5-chap3` can be written as
+The residual, i.e. the left-hand side minus the right-hand side,  is multiplied with a test function and integrated over the domain. Using the notation of [Remark 2.8](#Remark:2.8), Equation {eq}`eq5-chap3` can be written as
 
 $$
     (\vek v, \vek r),\qquad\text{with }\vek r=-\nao\cdot\ten\sigma^T-\vek f
@@ -126,7 +126,7 @@ $$
 for all test functions $\vek v\in \vek V$, where the residual $\vek r$ follows from Equation {eq}`eq1-chap3`. Another way of expression this is: the residual is required to be orthogonal to all functions from the test space $\vek V$.
 ```
 
-It is quite common to impose the Dirichlet condition {eq}`eq3-chap3` in a strong way on the trial space $\vek U$, i.e. functions from this trial space should already fulfill the Dirichlet condition (see also Sec.~\ref{sec:weak_poisson} for the more simpler case using the diffusion equation). In that case, 
+It is quite common to impose the Dirichlet condition {eq}`eq3-chap3` in a strong way on the trial space $\vek U$, i.e. functions from this trial space should already fulfill the Dirichlet condition (see also {numref}`chap2.3` for the simpler case using the diffusion equation). In that case, 
 we must also restrict the test space $\vek V$ in the following way:
 
 $$
@@ -149,7 +149,7 @@ and after substitution into {eq}`eq5-chap3` (first equation) we get
 
 $$
   -\int_\Omega \nao\cdot(\ten\sigma^T\cdot\vek v)\,d\Omega +\int_\Omega (\nao\vek v)^T:\ten\sigma^T\,d\Omega=\int_\Omega \vek v\cdot\vek f\,d\Omega
-$$ (eq7-chap)
+$$ (eq7-chap3)
 
 Applying the Gauss theorem of {eq}`eq4-A` leads to
 
@@ -167,7 +167,7 @@ $$
   \int_\Omega (\nao\vek v)^T:\ten\sigma^T\,d\Omega=\int_\Omega \nao\vek v:\ten\sigma\,d\Omega
 $$
 
-however, the first version more easily can be used to put $\vek v$ ``in front of'' the equation when discretizing. 
+however, the first version more easily can be used to put $\vek v$ “in front of” the equation when discretizing. 
 ```
 
 ````{exercise}
@@ -183,7 +183,7 @@ with $\ten D(\vek v)=(\nao\vek v+(\nao\vek v)^T)/2$.
 
 ````
 
-As a final step we fill in the Neumann (traction) boundary condition of $\Gamma_\text{N}$ and the test function restriction {Eq}`eq6-chap3` on $\Gamma_{\text{D}}$ to arrive at the following weak form of the momentum balance
+As a final step we fill in the Neumann (traction) boundary condition of $\Gamma_\text{N}$ and the test function restriction {eq}`eq6-chap3` on $\Gamma_{\text{D}}$ to arrive at the following weak form of the momentum balance
 
 $$
   \int_\Omega (\nao\vek v)^T:\ten\sigma^T\,d\Omega=\int_{\Gamma_\text{N}} \vek v\cdot\vek t_\text{N}\,d\Gamma +\int_\Omega \vek v\cdot\vek f\,d\Omega 
@@ -194,7 +194,7 @@ for all $\vek v\in \vek V$. This weak form of the momentum balance can be used f
 ````{exercise}
 :label: ex:3.3
 
- Show that, assuming a strong solution exists, Equation {Eq}`eq9-chap3` can be rewritten to
+ Show that, assuming a strong solution exists, Equation {eq}`eq9-chap3` can be rewritten to
 
 $$
   \int_{\Gamma_\text{N}} \vek v\cdot(\ten\sigma\cdot\vek n-\vek t_\text{N})\,d\Gamma+
@@ -231,7 +231,7 @@ $$
 $$ (eq11-chap3)
 
 for all $\vek v\in \hat{\vek V}$.
-Note, that the pressure $p$ (and the test function $q$) completely disappears. This weak form can be used to show that the velocity field $\vek u$ can be found from the *contrained minimization* problem {cite}`Bochev2009`
+Note, that the pressure $p$ (and the test function $q$) completely disappears. This weak form can be used to show that the velocity field $\vek u$ can be found from the *constrained minimization* problem {cite}`Bochev2009`
 
 $$
  \min_{\vek u\in \hat{\vek U}}\left(\frac12\int_\Omega \mu(\nao\vek u+(\nao\vek u)^T):(\nao\vek u+(\nao\vek u)^T)\,d\Omega
@@ -711,7 +711,7 @@ Show, that for an $N\times N$ mesh of $Q_1$-$P_0$ quadrilateral elements the num
 
 ````
 
-From [Exercise 3.13](#ex:3.13) we find that $n_u-n_p=(N-1)(N-3)$. Hence, $n_u\geq n_p$ for $N\geq3$ and the counting argument for stability is fulfilled, except for a very low number of elements. However, this element suffers from a severe spurious pressure mode taking the form of $+1$ in one element and $-1$ in it's neighbours (see {cite}`Gunzburger1989`, {cite}`Elman2014` and the references therein). This mode is called a *checkerboard mode} for obvious reasons (see {numref}`fig7-chap3`). 
+From [Exercise 3.14](#ex:3.14) we find that $n_u-n_p=(N-1)(N-3)$. Hence, $n_u\geq n_p$ for $N\geq3$ and the counting argument for stability is fulfilled, except for a very low number of elements. However, this element suffers from a severe spurious pressure mode taking the form of $+1$ in one element and $-1$ in it's neighbours (see {cite}`Gunzburger1989`, {cite}`Elman2014` and the references therein). This mode is called a *checkerboard mode* for obvious reasons (see {numref}`fig7-chap3`). 
 
 ```{figure-md} fig7-chap3
 
@@ -1082,7 +1082,7 @@ $$
      \dots -\frac1{\mu'}(q_h-\Pi q_h,p_h-\Pi p_h) = 0
 $$
 
-which adds to the continuity equation and fills the ``zero diagonal block''.
+which adds to the continuity equation and fills the “zero diagonal block”.
 Note, that 
 
 $$
@@ -1215,10 +1215,10 @@ converging at the same rates as the interpolation errors in Equations {eq}`eq36-
 In the theory of errors (see for example the book of Elman *et al.* {cite}`Elman2014`), the theoretical error estimate is a sum of the error in $\nao\vek u$ and $p$. The interpolation error of $\nao\vek u$ is $\mathcal{O}(h^k)$.
 Therefore, elements which are “balanced” regarding the errors usually have $m=k-1$. This leads to an error for the pressure of $\mathcal{O}(h^k)$. In theory, increasing $m$ would not improve the error bound (but see the first order elements below). Taking $m=k-2$ or lower affects the error of the pressure, but also “pollutes” the velocity and reduces the convergence rate of the velocity as well (see the $Q_2P_0$ element below). 
 
-(Chap3.2.7)=
+(Chap3.7.2)=
 ### Unstable elements
 
-The unstable $P_1P_0$ element (see {numref}`Chap3.4`) does not give accurate solutions for velocity and pressure (it is even singular in the latter). However, the $Q_1Q_0$ element does give accurate solutions for the velocity field, at least for the test problem at hand. It is even slightly more accurate than the stabilized $Q_1Q_1$ element (see {numref}`Chap3.6`). The pressure field suffers from a spurious mode, though. If the solver does not detect the singularity, the obtained pressure field looks like an art painting  (see {numref}`fig22-chap3`) and is obviously wrong. This has inspired some to filter out the single spurious pressure mode to obtain a smooth pressure field. As noted by Gunzburger \cite{Gunzburger1989}, this a dangerous adventure with a possibility of poor pressure approximations and it is advised to stay away from this element.   
+The unstable $P_1P_0$ element (see {numref}`Chap3.4`) does not give accurate solutions for velocity and pressure (it is even singular in the latter). However, the $Q_1Q_0$ element does give accurate solutions for the velocity field, at least for the test problem at hand. It is even slightly more accurate than the stabilized $Q_1Q_1$ element (see {numref}`Chap3.6`). The pressure field suffers from a spurious mode, though. If the solver does not detect the singularity, the obtained pressure field looks like an art painting  (see {numref}`fig22-chap3`) and is obviously wrong. This has inspired some to filter out the single spurious pressure mode to obtain a smooth pressure field. As noted by Gunzburger {cite}`Gunzburger1989`, this is a dangerous adventure with a possibility of poor pressure approximations and it is advised to stay away from this element.   
 
 ```{figure-md} fig22-chap3
 
@@ -1255,7 +1255,7 @@ Error norms $e_u^h$ and $e_p^h$ for the Taylor-Hood elements as a function of $N
 ```
 
 (Chap3.7.5)=
-### Crouzeiz-Raviart elements
+### Crouzeix-Raviart elements
 
 The Crouzeix-Raviart elements ($P^+_2$-$P_1^\text{d}$ and $Q_2$-$P_1^\text{d}$) have polynomial degrees of $k=2$ and $m=1$. Optimal convergence would mean $e_u^h=\mathcal{O}(h^3)$ and
 $e_p^h=\mathcal{O}(h^2)$. From the theory of errors we expect the same rate of convergence. In {numref}`fig25-chap3` we show the errors as obtained in the test problem. We clearly see that both $e_u^h$ and

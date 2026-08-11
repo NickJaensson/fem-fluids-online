@@ -187,7 +187,7 @@ $$
  \delta I(u)=\int_\Omega\alpha\nao (\delta u)\cdot\nao u\,d\Omega-\int_\Omega \delta uf\,d\Omega+\int_{\Gamma_\text{N}}\delta uh_\text{N}\,d\Gamma
 $$ (eq13-chap2)
 
-The variation can be seen as an infinitesimal differental operator and “standard” differentation rules can be applied to derive $\delta I(u)$ in terms of $\delta u$. The condition for the minimum of $I$ given by Equation {eq}`eq12-chap2` can also be written as $\delta I(u)=0$.
+The variation can be seen as an infinitesimal differential operator and “standard” differentiation rules can be applied to derive $\delta I(u)$ in terms of $\delta u$. The condition for the minimum of $I$ given by Equation {eq}`eq12-chap2` can also be written as $\delta I(u)=0$.
 
 ```
 
@@ -512,12 +512,16 @@ $$ (eq36-chap2)
 
 <a name="Remark:2.14"></a>
 ```{admonition} Remark 2.14
+:class: note
+
 Basis functions are also referred to as *shape* or *interpolation* functions {cite}`Hughes2000`.
 
 ```
 
 <a name="Remark:2.15"></a>
 ```{admonition} Remark 2.15
+:class: note
+
 The space $U_h$ is a subspace of $U$ ($U_h\subset U$) and upon increasing the number of degrees of freedom, i.e. $N \rightarrow\infty$, the discretized space $U_h$ should approach the real space $U$.  
 
 ```
@@ -629,7 +633,7 @@ Patch of elements near node $k$ in a mesh of linear triangles, where $\phi_k(\ve
 
 <img src="media/chap2/fig3-chap2.png"  width="500px">
 
-3D view of the basis function $\phi_k$ in an mesh of linear triangles.
+3D view of the basis function $\phi_k$ in a mesh of linear triangles.
 ```
 
 In the following, we will assume that basis functions must at least be able to represent a constant value exactly. This means, that by setting $u_k=a$ the result must be the constant $a$ for all $\vek x$, i.e.
@@ -786,7 +790,7 @@ Triangular element in 2D with three nodes to define linear basis functions.
 ````{exercise}
 :label: ex:2.12
 
-Show that the nine coefficient $a_i$, $b_i$, $c_i$, $i=1,2,3$ can be found from the matrix equation 
+Show that the nine coefficients $a_i$, $b_i$, $c_i$, $i=1,2,3$ can be found from the matrix equation 
 
 $$
     \begin{pmatrix}
@@ -879,7 +883,7 @@ Tetrahedral element with four nodes to define linear basis functions.
 ````{exercise}
 :label: ex:2.15
 
-Show that the sixteen coefficient $a_i$, $b_i$, $c_i$, $d_i$ $i=1,\dots,4$ can be found from the matrix equation 
+Show that the sixteen coefficients $a_i$, $b_i$, $c_i$, $d_i$ $i=1,\dots,4$ can be found from the matrix equation 
 
 $$
     \begin{pmatrix}
@@ -1212,7 +1216,7 @@ The first example is a linear triangle (see Figure {numref}`fig22-chap2`). This 
 
 <img src="media/chap2/fig22-chap2.png"  width="450px">
 
-Mapping of a reference triangle onto a triangle in real space. Iso-parametric mapping (linear basisfunctions).
+Mapping of a reference triangle onto a triangle in real space. Iso-parametric mapping (linear basis functions).
 ```
 
 The second example is the isoparametric mapping of the bilinear quadrilateral of Figure {numref}`fig19-chap2` (see Figure {numref}`fig23-chap2` for the mapped element). Defining basis functions of a quadrilateral with straight edges directly in $\vek x$ without mapping, like the triangle, would be much more difficult. Note, that the mapping is not required to approximate curved boundaries, but a technique to define the basis functions in an easy way. 
@@ -1222,7 +1226,7 @@ The second example is the isoparametric mapping of the bilinear quadrilateral of
 
 <img src="media/chap2/fig23-chap2.png"  width="450px">
 
-Mapping of a reference quadrilateral onto a quadrilateral in real space. Iso-parametric mapping (bilinear basisfunctions).
+Mapping of a reference quadrilateral onto a quadrilateral in real space. Iso-parametric mapping (bilinear basis functions).
 ```
 
 ````{exercise}
@@ -1322,19 +1326,19 @@ Note, that even if the edges are curved, the boundary might still not match the 
 
 <img src="media/chap2/fig24-chap2.png"  width="450px">
 
-Mapping of a reference interval onto an interval in real space. Iso-parametric mapping (quadratic basisfunctions).
+Mapping of a reference interval onto an interval in real space. Iso-parametric mapping (quadratic basis functions).
 ```
 ```{figure-md} fig25-chap2
 
 <img src="media/chap2/fig25-chap2.png"  width="450px">
 
-Mapping of a reference triangle onto a triangle in real space. Iso-parametric mapping (quadratic basisfunctions).
+Mapping of a reference triangle onto a triangle in real space. Iso-parametric mapping (quadratic basis functions).
 ```
 ```{figure-md} fig26-chap2
 
 <img src="media/chap2/fig26-chap2.png"  width="450px">
 
-Mapping of a reference quadrilateral onto a quadrilateral in real space. Iso-parametric mapping (biquadratic basisfunctions).
+Mapping of a reference quadrilateral onto a quadrilateral in real space. Iso-parametric mapping (biquadratic basis functions).
 ```
 
 The use of isoparametric elements in finite element codes is almost universal. Strong points of this technique are:
@@ -1632,8 +1636,8 @@ where we have omitted the integrals on the Neumann boundary for simplicity. The 
  
 ````
 
-Assuming the number of degrees in an element $e$ to be $N_e$, which is equal to the number of nodes in an element for the steady diffusion problem, we can fit the number of non-zero components in $\mats{\bar A}{e}$ into a square full $N_e\times N_e$ matrix $\mats {A}{e}$, which we will call the *element matrix* or *element stiffness matrix*.
-Similarly we can fit the non-zero components of the column vector $\bar{\cols{f}{e}}$ into a column vector $\cols{f}{e}$ of size $N_e$, the *element vector*.
+Assuming the number of degrees in an element $e$ to be $N_e$, which is equal to the number of nodes in an element for the steady diffusion problem, we can fit the number of non-zero components in $\mats{\bar A}_{e}$ into a square full $N_e\times N_e$ matrix $\mats{A}_{e}$, which we will call the *element matrix* or *element stiffness matrix*.
+Similarly we can fit the non-zero components of the column vector $\bar{\cols{f}_{e}}$ into a column vector $\cols{f}_{e}$ of size $N_e$, the *element vector*.
 
 Now define for each element $e$ an index vector $\cols{k}_{e}$ of size $N_e$. This index vector gives the position of all the $N_e$ element degrees of freedom in the global vector of unknowns $\col u$, i.e. the $i^\text{th}$ local element unknown is $u_k$ with $k=k_{e,i}$. The index array can be determined from the  degrees of freedom defined 
 in each node of the mesh and the *connectivity* or *topology* of the mesh, which gives for each element the global nodes it is connected to. 
@@ -1670,7 +1674,7 @@ Verify that the “sparsity pattern” of the matrix $\mat A$ has the following 
 
  1. For a row $k$ the component $A_{km}$ is non-zero for the column numbers $m$, where the degree of freedom $u_m$ is positioned in an element connected to the node where the degree of freedom $u_k$ is defined. 
  1. For a column $m$ the component $A_{km}$ is non-zero for the row numbers $k$, where the degree of freedom $u_k$ is positioned in an element connected to the node where the degree of freedom $u_m$ is defined.
- 1. The sparsity patterm is symmetric, i.e. if $A_{km}\neq 0$, then also $A_{mk}\neq 0$.
+ 1. The sparsity pattern is symmetric, i.e. if $A_{km}\neq 0$, then also $A_{mk}\neq 0$.
 
 Property 1 is useful if the sparse matrix is stored row-wise and property 2 for column-wise storage.
  
@@ -1719,7 +1723,7 @@ Show, that when using standard finite element basis functions obeying the Kronec
 $\vek x_k$, $k=1,\dots,N$ after adding $g_h(\vek x)$.
 
 ````
-The addition of the function $g(\vek x)$ or $g_h(\vek x)$ for fullfilling the Dirichlet conditions is an inconvenience in the derivation of the finite element equations. Fortunately, when using $g_h(\vek x)$ as given in Equation {eq}`eq88-chap2`, the additional terms are easily obtained in the actual implementation in a finite element program. 
+The addition of the function $g(\vek x)$ or $g_h(\vek x)$ for fulfilling the Dirichlet conditions is an inconvenience in the derivation of the finite element equations. Fortunately, when using $g_h(\vek x)$ as given in Equation {eq}`eq88-chap2`, the additional terms are easily obtained in the actual implementation in a finite element program. 
 
 ````{exercise}
 :label: ex:2.36
@@ -1759,13 +1763,13 @@ $$
    \mats{A}_{\text{uu}} \cols{u}_{\text{u}} = \cols{f}_{\text{u}}-\mats{A}_{\text{up}} \cols{u}_{\text{D}}
 $$ (eq92-chap2)
 
-where we have substituted $\cols{u}_{\text{p}}=\cols{u}_{\text{D}}$, where $\cols{u}_{\text{D}}$ is the vector of the actual imposed values in the Dirichlet nodes. The matrix system Equation {eq}`eq92-chap2` can be used to solve the unknown degrees of freedom $\cols{u}_{\text{u}}$. Note, that Equation {eq}`eq92-chap2` is basically Equation {eq}`eq90-chap2` in matrix notation. The unused part of Equation {eq}`eq91-chap2` can be used to obtain the `reaction force vector' $\cols{r}_{\text{p}}$:
+where we have substituted $\cols{u}_{\text{p}}=\cols{u}_{\text{D}}$, where $\cols{u}_{\text{D}}$ is the vector of the actual imposed values in the Dirichlet nodes. The matrix system Equation {eq}`eq92-chap2` can be used to solve the unknown degrees of freedom $\cols{u}_{\text{u}}$. Note, that Equation {eq}`eq92-chap2` is basically Equation {eq}`eq90-chap2` in matrix notation. The unused part of Equation {eq}`eq91-chap2` can be used to obtain the “reaction force vector” $\cols{r}_{\text{p}}$:
 
 $$
      \cols{r}_{\text{p}}=\mats{A}_{\text{pu}}\cols{u}_{\text{u}}+\mats{A}_{\text{pp}}\cols{u}_{\text{D}}-\cols{f}_{\text{p}}
 $$ (eq93-chap2)
 
-The reaction force vector $\cols{r}_{\text{p}}$ can be interpreted as the `missing right-hand side' of the flux 
+The reaction force vector $\cols{r}_{\text{p}}$ can be interpreted as the “missing right-hand side” of the flux 
 $h_\text{D}$ on the Dirichlet boundary:
 
 $$
@@ -1818,7 +1822,7 @@ It goes beyond the scope of these lecture notes to discuss the details of the va
 
 A classic introduction to the finite element method is the book of Hughes {cite}`Hughes2000`. Also the book of Johnson {cite}`johnson_numerical_2009` is a nice introduction. Both books are available in a Dover edition.
 
-The book of van Kan et al. {cite}`Kan2014` is based on lecture notes from Delft University of Technology. It separates the `engineering approach' from the more mathematical approach. It contains chapters on finite difference and finite volume methods in addition to the finite element method. There is also a chapter on solving a linear system of equations using direct and iterative methods.
+The book of van Kan et al. {cite}`Kan2014` is based on lecture notes from Delft University of Technology. It separates the “engineering approach” from the more mathematical approach. It contains chapters on finite difference and finite volume methods in addition to the finite element method. There is also a chapter on solving a linear system of equations using direct and iterative methods.
 
 The book of Elman et al. {cite}`Elman2014` has separate chapters for finite element discretization of different equation types (one of which is the Poisson equation), each followed by a chapter on how to solve the resulting system using iterative methods. Similar to {cite}`Kan2014`, the chapters are clearly divided into a “practical” part and a “theoretical” part.
 

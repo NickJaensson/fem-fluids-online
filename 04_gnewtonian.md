@@ -58,7 +58,7 @@ $$
 $$ (eq7-chap4)
 
 where we have substituted $\mathcal{F}_1=2\eta$ and 
-we chose the moments of $\ten D$ as the invariants (see Eq.~\eqref{eq:moments} for the definition of the moments of a tensor). 
+we chose the moments of $\ten D$ as the invariants (see Equation {eq}`eq1-A` for the definition of the moments of a tensor). 
 Since we have assumed incompressible flow $\bar I_D=\nao\cdot\vek u=0$, and we have only a dependence on two invariants left:
 
 $$
@@ -92,6 +92,7 @@ $$
 $$ (eq10-chap4)
 
 
+<a name="Remark:4.1"></a>
 ````{admonition} Remark 4.1
 :class: note
 
@@ -139,6 +140,7 @@ model with $\eta_0=\eta_\text{max}$, $\eta_\infty=0$ and $\lambda=(\eta_\text{ma
 ````
 
 
+<a name="Remark:4.2"></a>
 ````{admonition} Remark 4.2
 :class: note
 
@@ -165,6 +167,7 @@ Plot of $\tau(\dot\gamma)$  for various generalized Newtonian models ($n=0.3$).
 
 ````
 
+<a name="Remark:4.3"></a>
 ```{admonition} Remark 4.3
 :class: note
 
@@ -172,6 +175,7 @@ If the slope of stress curve $\tau(\dot\gamma)$ becomes negative, i.e. $\lderiv{
 
 ```
 
+<a name="Remark:4.4"></a>
 ```{admonition} Remark 4.4
 :class: note
 
@@ -246,7 +250,7 @@ for all $\vek v\in \vek V$ and $q\in Q$. In this equation $\dot\gamma_\text{e}$ 
 
 Also for the discretization with the Galerkin method we can follow the same approach as in {numref}`Chap3.3` and replace the constant viscosity coefficient $\mu$ with a flow dependent viscosity function $\eta(\dot\gamma_\text{e})$.
 
-The discretized equations for the flow of a generalized Newtonian fluid can be obtained by replacing the general spaces with the finite dimensional approximation spaces in the weak form Equations {eq20-chap4}: 
+The discretized equations for the flow of a generalized Newtonian fluid can be obtained by replacing the general spaces with the finite dimensional approximation spaces in the weak form Equations {eq}`eq20-chap4`: 
 find $\vek u_h\in \vek U_h$, $p_h\in P_h$ such that
 
 $$
@@ -374,7 +378,7 @@ $$ (eq32-chap4)
 
 Note, that for a constant viscosity function $\eta(\dot\gamma)=\mu$, we have $\mat K(\col u)=\mat A$ and the discretized Stokes system Equation {eq}`eq27-chap3` is obtained.
 
-The discretized equations for the flow of generalized Newtonian fluid model as obtained in this section are nonlinear in the velocity unknowns $\col{u}$. Therefore the solution cannot be obtained in `one go' and iteration is needed. In the next section we will introduce the Picard iteration scheme for that.
+The discretized equations for the flow of generalized Newtonian fluid model as obtained in this section are nonlinear in the velocity unknowns $\col{u}$. Therefore the solution cannot be obtained in “one go” and iteration is needed. In the next section we will introduce the Picard iteration scheme for that.
 
 
 ## Picard iteration
@@ -393,6 +397,7 @@ $$ (eq33-chap4)
 Note, that we do not need a starting value for the pressure. 
 Basically we solve a Stokes system every iteration with a viscosity obtained using the solution from the previous iteration. Since, it is just a Stokes solve with an adaptive viscosity it is straightforward to implement if you already have a Stokes solver.
 
+<a name="Remark:4.5"></a>
 ```{admonition} Remark 4.5
 :class: note
 
@@ -420,7 +425,7 @@ $$
 \begin{equation}
    \vek u_\text{D}=
          \begin{cases}
-            \big(1-[\frac12-\frac12\cos(\pi x)]^{10}\big)\vek e_x & \text{upper boundary (`the lid', $y=1$)} \\
+            \big(1-[\frac12-\frac12\cos(\pi x)]^{10}\big)\vek e_x & \text{upper boundary (“the lid”, $y=1$)} \\
             \vek 0 & \text{otherwise}
          \end{cases}
 \end{equation}
@@ -428,6 +433,7 @@ $$ (eq35-chap4)
 
 The pressure level is imposed by imposing $p$ to be zero in the lower left corner. 
 
+<a name="Remark:4.6"></a>
 ````{admonition} Remark 4.6
 :class: note
 
@@ -503,7 +509,7 @@ Viscosity $\eta(\dot\gamma)$ of a power law fluid with $m=1$, $n=0.2$.
 Difference between iterations for a power law fluid with $m=1$, $n=0.2$.
 ```
 
-In {numref}`fig9-chap4`-{numref}`fig11-chap4` we show the solution of this problem after 100 iterations: streamlines and $\dot\gamma_\text{e}$ based on $\col{u}^{(100)}$ and pressure contours[^3] of $p^{(100)}$. The imposed motion of the upper boundary generates a vortex with a strength (flow rate) of 0.0635, which is three times smaller than for Stokes. The centre of the vortex is shifted upwards and streamlines become closer near the lid. The “shearing”ß of the flow now becomes even more localised near the lid with a maximum shear rate around 23.9, as shown by the contours of $\dot\gamma_\text{e}$. The pressure is symmetric, but not up to machine precision as shown by the contour halfway between the max and min value of the solution. The latter supports the suspicion of loss of precision in the build and solve of the system matrix, as discussed above.
+In {numref}`fig9-chap4`-{numref}`fig11-chap4` we show the solution of this problem after 100 iterations: streamlines and $\dot\gamma_\text{e}$ based on $\col{u}^{(100)}$ and pressure contours[^3] of $p^{(100)}$. The imposed motion of the upper boundary generates a vortex with a strength (flow rate) of 0.0635, which is three times smaller than for Stokes. The centre of the vortex is shifted upwards and streamlines become closer near the lid. The “shearing” of the flow now becomes even more localised near the lid with a maximum shear rate around 23.9, as shown by the contours of $\dot\gamma_\text{e}$. The pressure is symmetric, but not up to machine precision as shown by the contour halfway between the max and min value of the solution. The latter supports the suspicion of loss of precision in the build and solve of the system matrix, as discussed above.
 
 ```{figure-md} fig9-chap4
 
@@ -632,6 +638,7 @@ $$ (eq41-chap4)
 
 where $C_2$ is a constant.
 
+<a name="Remark:4.7"></a>
 ```{admonition} Remark 4.7
 :class: note
 
@@ -720,6 +727,7 @@ $$ (eq49-chap4)
 
 for all $\vek v\in \vek V$ and $q\in Q$.
 
+<a name="Remark:4.8"></a>
 ```{admonition} Remark 4.8
 :class: note
 
@@ -731,6 +739,7 @@ $$ (eq50-chap4)
 
 In this way, we solve for $p^{(j+1)}=p+\Delta p$, instead of the pressure difference $\Delta p$.
 ```
+<a name="Remark:4.9"></a>
 ```{admonition} Remark 4.9
 :class: note
 
@@ -742,7 +751,7 @@ However, in practise it will not be exactly zero and the error will propagate in
 ````{exercise}
 :label: ex:4.7
 
- Show that for the models given in Remark~\ref{rem:genmodels}, $\eta'/\dot\gamma$ is given by:
+ Show that for the models given in [Remark 4.1](#Remark:4.1), $\eta'/\dot\gamma$ is given by:
  $$
   \begin{alignat*}{3}
    \frac{\eta'(\dot\gamma)}{\dot\gamma} &~= -\dfrac{m(1-n)}{\dot\gamma^{2-n}} & \quad&\text{Power-law}\\
@@ -755,7 +764,7 @@ However, in practise it will not be exactly zero and the error will propagate in
 \end{alignat*}
 $$ (eq51-chap4)
 
-Study the behavior for $\lim_{\dot\gamma\rightarrow0}\eta'/\dot\gamma$ and do you expect this behavior to lead to convergence problems of the Newto1n-Raphson scheme?
+Study the behavior for $\lim_{\dot\gamma\rightarrow0}\eta'/\dot\gamma$ and do you expect this behavior to lead to convergence problems of the Newton-Raphson scheme?
 
 ````
 
@@ -764,7 +773,7 @@ Study the behavior for $\lim_{\dot\gamma\rightarrow0}\eta'/\dot\gamma$ and do yo
 The discretized equations can be obtained by replacing 
 the general spaces with the finite dimensional approximation spaces in the weak form {eq}`eq49-chap4`.
 
-The approximation spaces for velocity and pressure can be taken the same as for the Stokes equations, at least if the monotonicity requirement Equation {eq}`eq13-chap4` is being fulfilled.cUsing Equations {eq}`eq18-chap4` together with Equations {eq}`eq21-chap4` the following set of discretized equations can be derived:
+The approximation spaces for velocity and pressure can be taken the same as for the Stokes equations, at least if the monotonicity requirement Equation {eq}`eq13-chap4` is being fulfilled. Using Equations {eq}`eq18-chap4` together with Equations {eq}`eq21-chap4` the following set of discretized equations can be derived:
 
 $$
 \begin{gather*} 
@@ -876,7 +885,7 @@ $$
 \end{align*}
 $$ (eq59-chap4)
 
-For the starting vector we can use a Stokes solution as discussed in Remark~\ref{rem:startingvectoru0}.
+For the starting vector we can use a Stokes solution as discussed in [Remark 4.5](#Remark:4.5).
 A stopping criterium, such as $\Delta_u^{(j)}=\max_i|u_i^{(j)}-u_i^{(j-1)}|\leq\epsilon_u$ and $\Delta_p^{(j)}=\max_i|p_i^{(j)}-p_i^{(j-1)}|\leq\epsilon_p$ with $\epsilon_u$ and $\epsilon_p$ small positive values, needs to be defined to limit the number of iterations.
 
 ````{exercise}

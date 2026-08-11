@@ -222,7 +222,7 @@ Two extreme cases are
 2.  $\vek u_\text{m,t}=\vek 0$, and get
 
     $$
-    §\pderiv{\vek x}t\Big|_{\col{\xi}}=(\vek u\cdot\vek n)\vek n
+    \pderiv{\vek x}t\Big|_{\col{\xi}}=(\vek u\cdot\vek n)\vek n
     $$ (eq18-chap6)
 
     The surface moves in normal direction only.
@@ -265,7 +265,7 @@ $$ (eq22-chap6)
 
 ```{figure-md} fig5-chap6
 
-<img src="media/chap6/fig1-chap6.png"  width="700px">
+<img src="media/chap6/fig5-chap6.png"  width="700px">
 
 Tracking the material boundary using a height function $h(x,t)$.
 ```
@@ -329,7 +329,7 @@ The height function equation Equation {eq}`eq23-chap6` is a convection equation 
 Assume we have a Newtonian fluid where inertia can be neglected, i.e. the flow can be described by the Stokes equations {eq}`eq2-chap3` with boundary conditions {eq}`eq3-chap3`. On (a part of) the Neumann boundary, we assume a material boundary of the domain.
 The domain is a function of time $\Omega(t)$ and the motion of the material boundary can be described by a height function $h(x,t)$ obeying Equation {eq}`eq23-chap6`. For solving the Stokes equations for velocity $\vek u(\vek x,t)$ and pressure $p(\vek x,t)$ we need the domain and thus the height function $h(x,t)$ to be known, whereas for solving the height function equation we need the velocity to be known on the material boundary. So the equations are coupled and are best solved at the same time. Since the coupling is quite complicated, we propose a decoupled approach. 
 
-Since the equation for the height function Equation {eq}`eq23-chap6` is a time-dependent equation, we need to apply a time-discretization. For that, we define the time points $t_n$, $n=0,1,2,\dots$ with $t_0=0$, $t_{n+1}>t_n$ (see {numref}`fig7-chap5`). The difference between the time points, the \emph{time steps} $\Delta t_n=t_{n+1}-t_n$, $n=0,1,2,\dots$ do not have to be same, but here we will only consider a constant time step, i.e. $\Delta t_n=\Delta t$ for all $n$. In that case, we have $t_n=n\Delta t$. As in {numref}`Chap5.5`, the field values at $t_n$ are denoted by a subscript $n$, for example $h_n$, $\vek u_n$, $p_n$.
+Since the equation for the height function Equation {eq}`eq23-chap6` is a time-dependent equation, we need to apply a time-discretization. For that, we define the time points $t_n$, $n=0,1,2,\dots$ with $t_0=0$, $t_{n+1}>t_n$ (see {numref}`fig7-chap5`). The difference between the time points, the *time steps* $\Delta t_n=t_{n+1}-t_n$, $n=0,1,2,\dots$ do not have to be same, but here we will only consider a constant time step, i.e. $\Delta t_n=\Delta t$ for all $n$. In that case, we have $t_n=n\Delta t$. As in {numref}`Chap5.5`, the field values at $t_n$ are denoted by a subscript $n$, for example $h_n$, $\vek u_n$, $p_n$.
 
 First, we discuss first-order in time time-stepping and then extend it to second-order.
 
@@ -347,7 +347,7 @@ Using Equation {eq}`eq27-chap6` the full mesh position at $t_{n+1}$ can be compu
 
 ### Second-order scheme
 
-Assume all quantities are known at $t_{n-1}$, $t_n$ and we want to do one time step to $t_{n+1}$. To be second-order accurate in time, all terms in the equations and also the coordinates of the domain (mesh), need to be accurate up to $\mathcal{O}(\Delta t^2)$. We can achieve that for the mesh coordinates by using a \emph{second-order prediction}. For that, we use a second-order prediction $h^*_{n+1}$ for $h_{n+1}$ using:
+Assume all quantities are known at $t_{n-1}$, $t_n$ and we want to do one time step to $t_{n+1}$. To be second-order accurate in time, all terms in the equations and also the coordinates of the domain (mesh), need to be accurate up to $\mathcal{O}(\Delta t^2)$. We can achieve that for the mesh coordinates by using a *second-order prediction*. For that, we use a second-order prediction $h^*_{n+1}$ for $h_{n+1}$ using:
 
 $$
    h^*_{n+1} = 2h_n-h_{n-1} 
@@ -508,14 +508,14 @@ How would you characterize this matrix?
 :class: examp 
 
 
-```{figure-md} fig1-chap7
+```{figure-md} fig20-chap6
 
 <img src="media/chap6/fig7-chap6.png"  width="700px">
 
 Curves and points for defining the extrudate swell problem.
 ```
 
-We first solve the following flow problem using the Stokes equations ($\mu=1$) and the height function approach (see Figure~\ref{fig:curves_extrudate_swell}), excluding surface tension:
+We first solve the following flow problem using the Stokes equations ($\mu=1$) and the height function approach (see {numref}`fig20-chap6`), excluding surface tension:
 
 1. On curves $C_1$ and $C_5$ symmetry conditions are applied, i.e. $t_x=0$, $u_y=0$.
 2. On curve $C_3$ we have a fixed wall: $\vek u=\vek 0$.
@@ -527,9 +527,9 @@ We first solve the following flow problem using the Stokes equations ($\mu=1$) a
 
    i.e. constant in time with a value of 1.
 4. On the $C_6$ (outflow) we set $u_y=0$ and $t_x=0$.
-5. The curve $C_7$ is a `free surface', where $\vek t=\vek 0$.
+5. The curve $C_7$ is a “free surface”, where $\vek t=\vek 0$.
 6. We use a mesh, where on the entry part of the domain we have $25\times25$ elements and on the exit part $50\times25$ elements. The distribution is such that elements are refined by a factor of 30 in $y$-direction near the wall and free surface and also refined by a factor of 30 in $x$-direction towards the exit point $P_1$.
-7. We use Taylor-Hood $Q_2$-$Q_1$ elements (see {numref{fig13-chap3}}) for the flow problem.
+7. We use Taylor-Hood $Q_2$-$Q_1$ elements (see {numref}`fig13-chap3`) for the flow problem.
 8. The height function problem is solved on a 1D mesh extracted from the $x$-coordinates of the surface mesh between the point $P_1$ and $P_2$ (curve $C_7$). The height function at point $P_1$ is set to $H$ using a Dirichlet condition ($h(x=0,t)=H$). The initial value is $h(x,t=0)=H$, i.e. the initial exit domain is a rectangle. Discretization is done using $P_2$ elements compatible with the velocity field $\vek u$.
 9. We use a second-order in time decoupled scheme with a time step $\Delta t=0.05$.
 
@@ -657,7 +657,7 @@ We solve the following spinning problem using the Stokes equations ($\mu=1$) and
    $$ (eq42-chap6)
    i.e. constant in time with a value of 1.
 5. On the $C_6$ (outflow) we set $u_z=\DR\, U$ with $\DR$ the *draw ratio* and $u_r=0$. 
-6. The curve $C_7$ is a `free surface', where $\vek t=\vek 0$.
+6. The curve $C_7$ is a “free surface”, where $\vek t=\vek 0$.
 7. We use a mesh, where on the entry part of the domain we have $25\times15$ elements and on the exit part $50\times15$ elements. The distribution is such that elements are refined by a factor of 30 in $r$-direction near the wall and free surface and also refined by a factor of 30 in $z$-direction towards the exit point $P_1$.
 8. We use Taylor-Hood $Q_2$-$Q_1$ elements (see {numref}`fig13-chap3`) for the flow problem.
 9. The height function problem is solved on a 1D mesh extracted from the $z$-coordinates of the surface mesh between the point $P_1$ and $P_2$ (curve $C_7$). The height function at point $P_1$ is set to $R$ using a Dirichlet condition ($h(x=0,t)=R$). The initial value is $h(x,t=0)=R$, i.e.\ the initial exit domain is a cylinder of radius $R$. Discretization is done using $P_2$ elements compatible with the velocity field $\vek u$.
@@ -684,7 +684,7 @@ Assume the flow is steady. Show, that the radius at the exit curve $C_6$ is $R_\
 Assume the flow is unsteady. The radius at the exit curve $C_6$ $R_\text{exit}$ is a function of time. Explain, how this is possible with $u_r=0$ on curve $C_6$?
 ````
 
-In {numref}`fig19-chap6` the downstream radius $R_\text{exit}$ is a function of time. We start from the straight exit thread at draw ratio $\DR=10$. We see oscillations, but they damp and eventually a steady spin profile is obtained. At time $t=160$ we increase the draw ratio to 14 and the oscillation amplitude increases but damp again, but less rapidly than for the lower $\DR$ value. At time $t=320$ the draw ratio is increased to $\DR=16$ and the oscillations do not damp anymore. We are at a turning point from stable spinning to unstable spinning. Increasing the draw ratio further to $\DR=18$, leads to an increase in amplitude of the oscillations until it saturates to some large finite value. This phenomena is called \emph{draw resonance} and severely limits the production of thin fibers.
+In {numref}`fig19-chap6` the downstream radius $R_\text{exit}$ is a function of time. We start from the straight exit thread at draw ratio $\DR=10$. We see oscillations, but they damp and eventually a steady spin profile is obtained. At time $t=160$ we increase the draw ratio to 14 and the oscillation amplitude increases but damp again, but less rapidly than for the lower $\DR$ value. At time $t=320$ the draw ratio is increased to $\DR=16$ and the oscillations do not damp anymore. We are at a turning point from stable spinning to unstable spinning. Increasing the draw ratio further to $\DR=18$, leads to an increase in amplitude of the oscillations until it saturates to some large finite value. This phenomena is called *draw resonance* and severely limits the production of thin fibers.
 
 ```{figure-md} fig19-chap6
 
