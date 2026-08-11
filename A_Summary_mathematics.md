@@ -66,7 +66,7 @@ $$
 \rule{0pt}{2.8ex} 
 \vek a \vek b & a_i b_j & \text{dyadic product of two vectors } \vek a \text{ and } \vek b. \ \text{It is a tensor 
 defined by the mapping } (\vek a \vek b)\cdot\vek c = \vek a (\vek b\cdot\vek c). \ \text{Note: tensor } \ten A \text{ can be written
-using components } A_{ij} \text{ and nine ``unit dyadics'' } \vek e_i \vek e_j \text{ as } \ten A = A_{ij} \vek e_i \vek e_j, \ \text{with } A_{ij} = \vek e_i \cdot (\ten A \cdot \vek e_j). \\
+using components } A_{ij} \text{ and nine “unit dyadics” } \vek e_i \vek e_j \text{ as } \ten A = A_{ij} \vek e_i \vek e_j, \ \text{with } A_{ij} = \vek e_i \cdot (\ten A \cdot \vek e_j). \\
 \ten I & \delta_{ij} & \text{unit tensor, i.e.\ } \ten I \cdot \vek a = \vek a. \ \text{Note: } \ten I = \delta_{ij} \vek e_i \vek e_j = \vek e_i \vek e_i. \\
 \ten A \cdot \ten B & A_{ik} B_{kj} & \text{product of two tensors } \ten A \text{ and } \ten B, \text{ defined by } (\ten A \cdot \ten B)\cdot \vek a = \ten A \cdot (\ten B \cdot \vek a), \ \text{i.e.\ apply the two mappings in sequence (}\ten B \text{ first). Note: } (\vek a \vek b)\cdot(\vek c \vek d) = \vek a \vek d (\vek b \cdot \vek c). \\
 \ten A^m & - & \text{integer power of tensor } \ten A, \ \text{defined as } \ten A^0 = \ten I, \ 
