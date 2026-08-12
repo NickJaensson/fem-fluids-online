@@ -17,8 +17,8 @@ $$
 \end{align*}
 $$ (eq1-chap3)
 
-For a Newtonian fluid given by the constitutive equation Equation {eq}`eq47-chap1`, together with the
-Cauchy stress expression Equation {eq}`eq44-chap1`, this reduces to the Stokes equations Equations {eq}`eq49-chap1`, which we repeat here:
+For a Newtonian fluid given by the constitutive Equation {eq}`eq47-chap1`, together with the
+Cauchy stress expression Equation {eq}`eq44-chap1`, this reduces to the Stokes Equations {eq}`eq49-chap1`, which we repeat here:
 
 $$
 \begin{align*}
@@ -97,7 +97,7 @@ $\vek f$ contains jumps in space or the boundary is not smooth enough, we need t
 (Chap3.2)=
 ## Weak formulation
 
-The Stokes system Equations {eq}`eq2-chap3` is a system in the unknown fields (functions) velocity $\vek u(\vek x,t)$ and pressure $p(\vek x,t)$. When deriving the weak form we need to be aware, that these functions require proper function spaces. As in Chapter {numref}`Chap2` we want to keep it simple and avoid the choice of proper function spaces as much as possible by saying that they need to be as big as possible as allowed by the theory. We will denote the corresponding function spaces by $\vek U$ and $P$, respectively. The solutions spaces $\vek U$ and $P$ are also called *trial spaces* for the velocity and pressure fields, respectively.
+The Stokes system Equations {eq}`eq2-chap3` is a system in the unknown fields (functions) velocity $\vek u(\vek x,t)$ and pressure $p(\vek x,t)$. When deriving the weak form we need to be aware, that these functions require proper function spaces. As in {numref}`Chap2` we want to keep it simple and avoid the choice of proper function spaces as much as possible by saying that they need to be as big as possible as allowed by the theory. We will denote the corresponding function spaces by $\vek U$ and $P$, respectively. The solutions spaces $\vek U$ and $P$ are also called *trial spaces* for the velocity and pressure fields, respectively.
 
 In order to derive the weak form of the Stokes equations, we could start directly from the Stokes system 
 Equations {eq}`eq2-chap3` and follow a similar approach as in {numref}`chap2.3`. However, starting from the general system Equations {eq}`eq1-chap3` leads to a generic weak form that can be used for other fluid models as well. Multiplying the equations from {eq}`eq1-chap3` with test functions $\vek v$ and $q$, respectively, and integrating
@@ -297,7 +297,7 @@ The first step of the Galerkin technique consists of limiting the trial spaces $
 to finite dimensional (sub)spaces using a finite set of basis functions. 
 The second step consists of limiting the test spaces
 $\vek V$ and $Q$ to finite dimensional (sub)spaces using the *same set of basis functions*.
-This has been explained in the context of the steady diffusion equation in Section {numref}`Chap2.5`. The finite dimensional approximation spaces will be denoted by the subscript $h$, i.e. $\vek U_h$, $P_h$, $\vek V_h$ and $Q_h$, respectively.
+This has been explained in the context of the steady diffusion equation in {numref}`Chap2.5`. The finite dimensional approximation spaces will be denoted by the subscript $h$, i.e. $\vek U_h$, $P_h$, $\vek V_h$ and $Q_h$, respectively.
 
 For defining the approximation trial spaces $\vek U_h$ and $P_h$ we write the elements of these spaces as a linear combination of the *basis functions* $\phi_k(\vek x)$, $k=1,\dots,N_u$ and $\psi_k(\vek x)$, $k=1,\dots,N_p$, respectively 
 
@@ -311,7 +311,7 @@ $$
   \vek v_h(\vek x)=\sum_{k=1}^{N_{u}} \vek v_k\phi_k(\vek x), \qquad q_h(\vek x)=\sum_{k=1}^{N_{p}}q_k\psi_k(\vek x)
 $$ (eq16-chap3)
 
-Although the basis functions $\phi_k(\vek x)$ and $\psi_k(\vek x)$ can be quite general, we restrict ourselves here to the *finite element method* having basis functions as described in Section {numref}`Chap2.6`.
+Although the basis functions $\phi_k(\vek x)$ and $\psi_k(\vek x)$ can be quite general, we restrict ourselves here to the *finite element method* having basis functions as described in {numref}`Chap2.6`.
 
 <a name="Remark:3.8"></a>
 ```{admonition} Remark 3.8
@@ -352,11 +352,11 @@ The spaces $\vek U_h$ and $P_h$ are subspaces of $\vek U$ and $P$ ($\vek U_h\sub
 
 
 A subtlety still being ignored is that the Dirichlet conditions should be imposed on the space $\vek U$ and the subset requirement of [Remark 3.10](#Remark:3.10) requires this to be true even for the subset $\vek U_h$.
-In Section {numref}`Chap2.7.3` it is extensively discussed how this can be achieved. Although the discussion is
+In {numref}`Chap2.7.3` it is extensively discussed how this can be achieved. Although the discussion is
 in the context of the steady diffusion problem, the Stokes problem can be handled quite similarly.
 
 The discretized Stokes equations can be obtained by replacing 
-the general spaces with the finite dimensional approximation spaces in the weak form of the Stokes equations Equations {eq}`eq10-chap3`: 
+the general spaces with the finite dimensional approximation spaces in the weak form of the Stokes Equations {eq}`eq10-chap3`: 
 find $\vek u_h\in \vek U_h$, $p_h\in P_h$ such that
 
 $$
@@ -380,7 +380,7 @@ For the case that $\Gamma_\text{D}=\Gamma$ (the whole boundary is a Dirichlet bo
 ```{admonition} Remark 3.11
 
 Another subtlety has been ignored here if (part of) the boundary $\Gamma$ is curved, for example a circle. 
-The usual approach is to define the domain using isoparametric mapping using the same basis functions as used for the approximating function space (see Section {numref}`Chap2.6.4`). This means, that the domain is also being approximated and we should have used $\Omega_h$ and $\Gamma_{\text{N},h}$ in the discretized weak form.
+The usual approach is to define the domain using isoparametric mapping using the same basis functions as used for the approximating function space (see {numref}`Chap2.6.4`). This means, that the domain is also being approximated and we should have used $\Omega_h$ and $\Gamma_{\text{N},h}$ in the discretized weak form.
 The numerical domain and boundary only converges to the real ones after mesh refinement. Like most of the finite element literature, we will ignore this subtlety to avoid too unwieldy formulations.
 Note, that in isogeometric analysis {cite}`Cottrell2009` the basis functions consist of NURBS, as used by solid-modelling software. In this way, regular fixed domains can be represented exactly, even for the coarsest discretization.
 ```
@@ -545,7 +545,7 @@ Argue why $-\mat{B^T}$ is called the *discrete gradient* (matrix) and $-\mat{B}$
 
 ````
 
-Using the definition of the matrices and column vectors in Equations {eq}`eq24-chap3`, the system of equations Equations {eq}`eq23-chap3` can be written in matrix form as
+Using the definition of the matrices and column vectors in Equations {eq}`eq24-chap3`, the system of Equations {eq}`eq23-chap3` can be written in matrix form as
 
 $$
 \begin{pmatrix}
@@ -752,7 +752,7 @@ In order to create stable elements the velocity space needs to be enhanced compa
 We distinguish elements based on continuous pressure and discontinuous pressure approximations. However, we will only consider velocity spaces that are continuous.
 
 (Chap3.5.1)=
-## The MINI element
+### The MINI element
 
 The first stable element is based on the $P_1$-$P_1$ triangular element ({numref}`fig8-chap3`) where the linear velocity field is replaced by an *extended* linear velocity field, see {numref}`fig10-chap3`. The basis functions of the extended linear velocity field consists of the regular linear functions extended with the third-order bubble function $\phi_\text{bubble}=\lambda_1\lambda_2\lambda_3$, where $\lambda_i$, $i=1,2,3$ are the barycentric coordinates (see {numref}`Chap2.6`). 
 
@@ -819,7 +819,7 @@ We refer to {cite}`Boffi2013` and the references therein for an analysis of the 
 Although the MINI element has been quite popular, a disadvantage is that the stability comes at the expense of a large number of degrees of freedom for the velocity. Compared to the $P_1$-$P_1$ element, the number of velocity degrees in 2D is roughly three times larger for the same mesh (compare [Exercise 3.15](#ex:3.15) and [Exercise 3.18](#ex:3.18)) without increasing the accuracy. It is even worse in 3D, where the factor is $5--6$. It is possible to eliminate the degrees in the internal node by static condensation on element level (see for example {cite}`Rens2002`). However, this is a rather complicated procedure that cannot be performed at the basis function level only, but involves all the terms in system of equations. Therefore, the recently developed $P_1$-$P_1$ element stabilized by pressure projection (see {numref}`Chap3.6`) looks to be a more attractive approach for low-order elements. 
 
 (Chap3.5.2)=
-## Taylor-Hood elements
+### Taylor-Hood elements
 
 This family of stable elements is characterized by *continuous* pressures, where the velocity space is one order higher than the pressure. It is named after Taylor \& Hood {cite}`Taylor1973`. The first well-known example is on a triangle, where the velocity space is quadratic ($P_2$) and the pressure space linear ($P_1$) as shown in {numref}`fig12-chap3`.
 

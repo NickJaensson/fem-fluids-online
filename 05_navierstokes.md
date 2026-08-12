@@ -15,8 +15,8 @@ $$
 \end{alignat*}
 $$ (eq1-chap5)
 
-For a Newtonian fluid given by the constitutive equation Equation {eq}`eq45-chap1`, together with the
-Cauchy stress expression Equation {eq}`eq36-chap1`, these reduce to the Navier-Stokes equations Equations {eq}`eq48-chap1`, which we repeat here:
+For a Newtonian fluid given by the constitutive Equation {eq}`eq45-chap1`, together with the
+Cauchy stress expression Equation {eq}`eq36-chap1`, these reduce to the Navier-Stokes Equations {eq}`eq48-chap1`, which we repeat here:
 
 $$
 \begin{alignat*}{2}
@@ -113,7 +113,7 @@ In the next section, we present the weak formulation of the time-dependent Navie
 The Navier-Stokes equations are time-dependent PDE's.
 In deriving the weak formulation for time-dependent PDE's we need to make a choice about the sequence of discretization {cite}`Gross2011`: the method of lines (first space then time), the Rothe approach (first time and then space) or space-time (space and time simultaneously). In these lecture notes we follow the method of lines, which combined with the ALE approach (see {numref}`Chap6.1`) is a rather straightforward technique. The Rothe approach allows, in principle, for a different spatial mesh at each discrete time instant, but is also more difficult to implement. The space-time approach allows for a mesh in space and time simultaneously. It is the ultimate in flexibility, but it is even more difficult to implement than the Rothe approach.
 
-In order to derive the weak form of the Navier-Stokes equations, we start from the general system Equations {eq}`eq1-chap5`. We apply the method of lines and leave the time-derivative as it is. Multiplying Equations {eq}`eq1-chap3` with test functions $\vek v$ and $q$, respectively, and integrating
+In order to derive the weak form of the Navier-Stokes equations, we start from the general system Equations {eq}`eq1-chap5`. We apply the method of lines and leave the time-derivative as it is. Multiplying Equations {eq}`eq1-chap5` with test functions $\vek v$ and $q$, respectively, and integrating
 over the domain $\Omega$ we obtain
 
 $$
@@ -408,7 +408,7 @@ The discretized equations for the flow of Newtonian fluids with inertia as obtai
 
 ### Theory
 
-The *Picard iteration scheme* for solving the steady system of equations Equations {eq}`eq29-chap5` is defined by a starting vector $\col u^{(0)}$ for the velocity and a sequence of solutions $\{\col{u}^{(j)},\col{p}^{(j)}\}$, $j=1,2,3,\dots$, given by
+The *Picard iteration scheme* for solving the steady system of Equations {eq}`eq29-chap5` is defined by a starting vector $\col u^{(0)}$ for the velocity and a sequence of solutions $\{\col{u}^{(j)},\col{p}^{(j)}\}$, $j=1,2,3,\dots$, given by
 
 $$
 \begin{align*}
@@ -615,7 +615,7 @@ Streamlines for the driven cavity problem with the Navier-Stokes equations. $\te
 
 <img src="media/chap5/fig3-chap5.png"  width="700px">
 
-Streamlines for the driven cavity problem with the Navier-Stokes equations. $\textit{Re}=1000$, $N=140$. The figure shows the contours of the positive streamfunction are shown.
+Streamlines for the driven cavity problem with the Navier-Stokes equations. $\textit{Re}=1000$, $N=140$. The figure shows the contours of the positive streamfunction.
 ```
 
 ```{figure-md} fig4-chap5
@@ -632,7 +632,7 @@ These boundary layers look like Blasius boundary layer flow ({cite}`Tritton1988`
 
 <img src="media/chap5/fig5-chap5.png"  width="700px">
 
-Contour lines of the effective strain rate $\dot\gamma_\text{e}$ for the driven cavity proble with the Navier-Stokes equations. $\textit{Re}=1000$, $N=140$.
+Contour lines of the effective strain rate $\dot\gamma_\text{e}$ for the driven cavity problem with the Navier-Stokes equations. $\textit{Re}=1000$, $N=140$.
 ```
 
 ```{figure-md} fig6-chap5
@@ -766,7 +766,7 @@ The method is called *implicit*, because the right-hand side expression now depe
 
 The global truncation error, i.e. the time-discretization error for a fixed time point is $\mathcal{O}(\Delta t)$ {cite}`Hundsdorfer2003`. Hence, the backward Euler method is called a *first-order* method.
 
-To find the (absolute) stability region we solve the test equation Equation {eq}`eq50-chap5` using the backward Euler method:
+To find the (absolute) stability region we solve the test Equation {eq}`eq50-chap5` using the backward Euler method:
 
 $$
   u_{n+1}=u_{n} + \lambda\Delta t u_{n+1},\qquad n=0,1,2,\dots
@@ -824,7 +824,7 @@ The method is *implicit* and, like the backward Euler method, requires an iterat
 
 The global truncation error is $\mathcal{O}(\Delta t^2)$ {cite}`Hundsdorfer2003`. Hence, we say the trapezoidal method is a *second-order* method.
 
-To find the (absolute) stability region we solve the test equation Equation {eq}`eq50-chap5` using the trapezoidal method:
+To find the (absolute) stability region we solve the test Equation {eq}`eq50-chap5` using the trapezoidal method:
 
 $$
   u_{n+1}=u_{n} + \lambda\Delta t \frac12(u_n+u_{n+1}),\qquad n=0,1,2,\dots
@@ -891,7 +891,7 @@ The method is *implicit* and requires an iteration method (like Picard or Newton
 The global truncation error is $\mathcal{O}(\Delta t)$ {cite}`Hundsdorfer2003`.
 Hence, the $\theta$-method is a *first-order* method.
 
-To find the (absolute) stability region we solve the test equation Equation {eq}`eq50-chap5` using the $\theta$-method:
+To find the (absolute) stability region we solve the test Equation {eq}`eq50-chap5` using the $\theta$-method:
 
 $$
   u_{n+1}=u_{n} + \lambda\Delta t((1-\theta)u_n+ \theta u_{n+1}),\qquad n=0,1,2,\dots
@@ -1128,7 +1128,7 @@ driven cavity problem with the Navier-Stokes equations. $\textit{Re}=1000$, $N=1
 
 <img src="media/chap5/fig18-chap5.png"  width="700px">
 
-$\|p_h(t)\|-\|p_h\|_\text{steady}|$ as a function of time for the
+$|\|p_h(t)\|-\|p_h\|_\text{steady}|$ as a function of time for the
 driven cavity problem with the Navier-Stokes equations. $\textit{Re}=1000$, $N=140$. Trapezoidal method with a backward Euler method in the first step, $\Delta t = 0.1$.
 ```
 

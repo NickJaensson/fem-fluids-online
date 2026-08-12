@@ -321,7 +321,7 @@ i.e. all $y$-coordinates are stretched proportional to the original $y$-position
 
 ## Discretization in space
 
-The height function equation Equation {eq}`eq23-chap6` is a convection equation in 1D. We use the finite element method for discretization in space. The Galerkin method is not very suitable for solving convection equations and usually stabilization is needed. We apply SUPG stabilization (Streamline Upwind Petrov Galerkin) {cite}`Donea2003` here. The details of SUPG stabilization are beyond the scope of these lecture notes.
+The height function Equation {eq}`eq23-chap6` is a convection equation in 1D. We use the finite element method for discretization in space. The Galerkin method is not very suitable for solving convection equations and usually stabilization is needed. We apply SUPG stabilization (Streamline Upwind Petrov Galerkin) {cite}`Donea2003` here. The details of SUPG stabilization are beyond the scope of these lecture notes.
 
 (Chap6.5)=
 ## A decoupled scheme
@@ -508,14 +508,14 @@ How would you characterize this matrix?
 :class: examp 
 
 
-```{figure-md} fig20-chap6
+```{figure-md} fig7-chap6
 
 <img src="media/chap6/fig7-chap6.png"  width="700px">
 
 Curves and points for defining the extrudate swell problem.
 ```
 
-We first solve the following flow problem using the Stokes equations ($\mu=1$) and the height function approach (see {numref}`fig20-chap6`), excluding surface tension:
+We first solve the following flow problem using the Stokes equations ($\mu=1$) and the height function approach (see {numref}`fig7-chap6`), excluding surface tension:
 
 1. On curves $C_1$ and $C_5$ symmetry conditions are applied, i.e. $t_x=0$, $u_y=0$.
 2. On curve $C_3$ we have a fixed wall: $\vek u=\vek 0$.

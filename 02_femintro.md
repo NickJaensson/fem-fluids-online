@@ -72,7 +72,7 @@ The coefficient $\alpha$ must be positive ($\alpha>0$) and can be a function of 
 ```{admonition} Remark 2.4
 :class: note
 
-The vector $\vek q=-\alpha\nao u$ is called the *flux vector* and $h_n=\vek q\cdot\vek n$ the normal flux through the boundary $\Gamma$ (imposed on $\Gamma_\text{N}$).For a temperature problem, $u$ is the temperature, $\alpha$ is the thermal conductivity,
+The vector $\vek q=-\alpha\nao u$ is called the *flux vector* and $h_n=\vek q\cdot\vek n$ the normal flux through the boundary $\Gamma$ (imposed on $\Gamma_\text{N}$). For a temperature problem, $u$ is the temperature, $\alpha$ is the thermal conductivity,
 $\vek q$ the energy flux vector and $h_n$ the energy flux through the boundary.
 ```
 
@@ -240,7 +240,7 @@ In the previous section we learned that the minimization of the quadratic functi
 
 ```
 
-The diffusion equation Equation {eq}`eq1-chap2` is a system in the unknown field (function) $u(\vek x)$.  When deriving the weak form we need to be aware, that this function requires a proper function space. To keep it simple, we will avoid the choice of proper function spaces as much as possible by saying that they need to be as big as possible as allowed by the theory. We will denote the corresponding function space by $U$. The solution space $U$ is also called a *trial space*.
+The diffusion Equation {eq}`eq1-chap2` is a system in the unknown field (function) $u(\vek x)$.  When deriving the weak form we need to be aware, that this function requires a proper function space. To keep it simple, we will avoid the choice of proper function spaces as much as possible by saying that they need to be as big as possible as allowed by the theory. We will denote the corresponding function space by $U$. The solution space $U$ is also called a *trial space*.
 
 We start from Equation {eq}`eq1-chap2`, and bring $f$ to the left-hand side:
 
@@ -533,7 +533,7 @@ $$
 $$ (eq37-chap2)
 
 where the function $g(\vek x)=u_\text{D}$ for $\vek x$ on $\Gamma_\text{D}$. 
-Such a procedure is not very practical in a finite element code and in Section {numref}`Chap2.7.3` we will discuss a more practical solution for this problem. For the purpose of this section, we assume that $u_\text{D}=0$ and thus also $g(\vek x)=0$.
+Such a procedure is not very practical in a finite element code and in {numref}`Chap2.7.3` we will discuss a more practical solution for this problem. For the purpose of this section, we assume that $u_\text{D}=0$ and thus also $g(\vek x)=0$.
 
 The discretized steady diffusion equation can now be obtained by replacing the spaces $U$ and $V$ with the finite dimensional approximation space $U_h$ and $V_h$ in the weak form Equation {eq}`eq22-chap2`: find $u_h\in U_h$ such that
 
@@ -619,7 +619,7 @@ $$
    \phi_i(\vek x_j)=\delta_{ij}, \quad i,j=1,\dots,N
 $$ (eq46-chap2)
 
-This property leads to basis functions that have *compact support*, i.e. are only non-zero in a small region of the domain. For example, in Figure {numref}`fig2-chap2` a mesh consisting of triangles is shown. The nodes of the mesh are defined in the points where the vertices of the triangles are connected. In the figure a single node ($k$) is indicated. The basis function $\phi_k$ is linear in each element, has a value of 1 in the node $k$ and zero in all other nodes. This means, that $\phi_k$ is non-zero only on the *patch* of elements connected to node $k$, denoted by the grey region in Figure {numref}`fig2-chap2` . In Figure {numref}`fig3-chap2` a 3D view of the basis functions $\phi_k$ is shown. Note, that $\phi_k$ is a continuous function, since the value on an edge of an element is uniquely determined by the two values in the (two) nodes on an element edge. In summary: in the finite element method basis functions are defined by polynomials on element level, i.e. piecewise polynomials, and continuity between elements is obtained by positioning sufficient number of nodes on vertices, edges and faces. Continuous basis functions are also called “conforming”. In finite elements for fluids we will also encounter “non-conforming” basis functions for the pressure variable, where the continuity between elements is relaxed and “jumps on edges between elements are allowed.
+This property leads to basis functions that have *compact support*, i.e. are only non-zero in a small region of the domain. For example, in {numref}`fig2-chap2` a mesh consisting of triangles is shown. The nodes of the mesh are defined in the points where the vertices of the triangles are connected. In the figure a single node ($k$) is indicated. The basis function $\phi_k$ is linear in each element, has a value of 1 in the node $k$ and zero in all other nodes. This means, that $\phi_k$ is non-zero only on the *patch* of elements connected to node $k$, denoted by the grey region in {numref}`fig2-chap2` . In {numref}`fig3-chap2` a 3D view of the basis functions $\phi_k$ is shown. Note, that $\phi_k$ is a continuous function, since the value on an edge of an element is uniquely determined by the two values in the (two) nodes on an element edge. In summary: in the finite element method basis functions are defined by polynomials on element level, i.e. piecewise polynomials, and continuity between elements is obtained by positioning sufficient number of nodes on vertices, edges and faces. Continuous basis functions are also called “conforming”. In finite elements for fluids we will also encounter “non-conforming” basis functions for the pressure variable, where the continuity between elements is relaxed and “jumps on edges between elements are allowed.
 
 
 ```{figure-md} fig2-chap2
@@ -656,7 +656,7 @@ which shows that the basis functions $\phi_k(\vek x)$, $k=1,\dots,N$ define a *p
 
 In the finite element method the global basis functions are constructed element wise. For that, we need to construct *all* the basis functions that are non-zero for the element considered and position the local nodes such that continuity between elements is achieved.
 
-First, we consider linear basis functions on a 1D element. We need two nodes with two corresponding basis functions $\lambda_1(x)$ and $\lambda_2(x)$ to define a linear polynomial on the element. The two nodes are positioned at the ends of the element, as shown in Figure {numref}`fig4-chap2`, to obtain continuity between adjacent elements [^3]. The linear basis functions are defined by
+First, we consider linear basis functions on a 1D element. We need two nodes with two corresponding basis functions $\lambda_1(x)$ and $\lambda_2(x)$ to define a linear polynomial on the element. The two nodes are positioned at the ends of the element, as shown in {numref}`fig4-chap2`, to obtain continuity between adjacent elements [^3]. The linear basis functions are defined by
 
 
 1.  $\lambda_i(x_j)=\delta_{ij}, \quad i,j=1,2$.
@@ -726,7 +726,7 @@ verifying the partition of unity property of the basis functions.
 
 The linear basis functions on element level $(\lambda_1(x),\lambda_2(x))$ are called the *barycentric* coordinates on the interval $[x_1,x_2]$. The barycentre is the middle point of the interval $x=(x_1+x_2)/2$, where both barycentric coordinates are the same: $\lambda_1=\lambda_2=\frac12$. Piecewise linear basis functions are denoted by $P_1$.
 
-Using the barycentric coordinates it is now quite easy to define higher-order basis functions. For example, quadratic basis functions on the element given in Figure {numref}`fig5-chap2` become
+Using the barycentric coordinates it is now quite easy to define higher-order basis functions. For example, quadratic basis functions on the element given in {numref}`fig5-chap2` become
 
 $$
  \phi_1(x)=\lambda_1(x)(2\lambda_1(x)-1),\quad\phi_2(x)=4\lambda_1(x)\lambda_2(x),\quad\phi_3(x)=\lambda_2(x)(2\lambda_2(x)-1) 
@@ -770,7 +770,7 @@ $$ (eq53-chap2)
 
  ````
 
-For a triangular element in 2D we follow the same approach as for the 1D element. We need three nodes with three corresponding basis functions $\lambda_1(\vek x)$, $\lambda_2(\vek x)$ and $\lambda_3(\vek x)$ to define a linear polynomial on the element. The three nodes are positioned at the vertices of the element, as shown in Figure {numref}`fig6-chap2`, to obtain continuity between adjacent elements.
+For a triangular element in 2D we follow the same approach as for the 1D element. We need three nodes with three corresponding basis functions $\lambda_1(\vek x)$, $\lambda_2(\vek x)$ and $\lambda_3(\vek x)$ to define a linear polynomial on the element. The three nodes are positioned at the vertices of the element, as shown in {numref}`fig6-chap2`, to obtain continuity between adjacent elements.
 The linear basis functions are defined by
 
 1.  $\lambda_i(\vek x_j)=\delta_{ij},\quad i,j=1,2,3$.
@@ -820,7 +820,7 @@ $$ (eq55-chap2)
 
 We refer to {cite}`Cuvelier86` for the expressions of $\lambda_i(\vek x)$, since we will compute them differently using a reference element (see next subsection).
 
-The linear basis functions on element level $(\lambda_1(\vek x),\lambda_2(\vek x),\lambda_3(\vek x))$ are called the *barycentric* coordinates on the triangle. The barycentre is the point where all barycentric coordinates are the same: $\lambda_1=\lambda_2=\lambda_3=\frac13$. In Figure {numref}`fig7-chap2` it is indicated how the barycentric coordinates vary on a triangle. As in the 1D case, piecewise linear basis functions are denoted by $P_1$.
+The linear basis functions on element level $(\lambda_1(\vek x),\lambda_2(\vek x),\lambda_3(\vek x))$ are called the *barycentric* coordinates on the triangle. The barycentre is the point where all barycentric coordinates are the same: $\lambda_1=\lambda_2=\lambda_3=\frac13$. In {numref}`fig7-chap2` it is indicated how the barycentric coordinates vary on a triangle. As in the 1D case, piecewise linear basis functions are denoted by $P_1$.
 
 ```{figure-md} fig7-chap2
 
@@ -829,7 +829,7 @@ The linear basis functions on element level $(\lambda_1(\vek x),\lambda_2(\vek x
 Barycentric coordinates for a triangle.
 ```
 
-Using the barycentric coordinates we can now quite easily define higher-order basis functions. For example, quadratic basis functions on the element given in Figure {numref}`fig8-chap2` become
+Using the barycentric coordinates we can now quite easily define higher-order basis functions. For example, quadratic basis functions on the element given in {numref}`fig8-chap2` become
 
 $$
 \begin{split}
@@ -864,7 +864,7 @@ Verify, that the quadratic basis functions in Equation {eq}`eq56-chap2` fulfill 
 
 ````
 
-A tetrahedral element is the extension to 3D of the triangular element. We need four nodes with four corresponding basis functions $\lambda_i(\vek x)$, $i=1,\dots,4$ to define a linear polynomial on the element. The four nodes are positioned at the vertices of the element, as shown in Figure {numref}`fig9-chap2`, to obtain continuity between adjacent elements. The linear basis functions are defined by
+A tetrahedral element is the extension to 3D of the triangular element. We need four nodes with four corresponding basis functions $\lambda_i(\vek x)$, $i=1,\dots,4$ to define a linear polynomial on the element. The four nodes are positioned at the vertices of the element, as shown in {numref}`fig9-chap2`, to obtain continuity between adjacent elements. The linear basis functions are defined by
 
 
 1. $\lambda_i(\vek x_j)=\delta_{ij}$,$\quad$ $i,j=1,\dots,4$.
@@ -919,7 +919,7 @@ The linear ($P_1$) basis functions on element level $(\lambda_1(\vek x),\lambda_
 ````{exercise}
 :label: ex:2.16
 
-Show, that the quadratic ($P_2$) basis functions on the element given in Figure {numref}`fig10-chap2` become
+Show, that the quadratic ($P_2$) basis functions on the element given in {numref}`fig10-chap2` become
 
 $$
 \begin{split}
@@ -956,7 +956,7 @@ Verify, that the quadratic basis functions on element level Equation {eq}`eq59-c
 
 ### Basis functions defined on reference elements
 
-For the simplex elements of the previous subsection, but also for rectangles and cuboids, it is possible to define the basis functions $\phi_k(\vek x)$ on element level using the actual coordinates $\vek x$. However, for elements of quadrilateral or hexahedral shape the basis functions $\phi_k(\vek x)$ become too complicated. Also, part of the boundary of the domain can be curved. For example, if you mesh a region with a circular hole using straight triangles, as shown in Figure {numref}`fig11-chap2`, the meshed circle is actually a polygon. This affects mesh convergence if the basis functions are of higher order (quadratic or higher) {cite}`Thomasset1981`.
+For the simplex elements of the previous subsection, but also for rectangles and cuboids, it is possible to define the basis functions $\phi_k(\vek x)$ on element level using the actual coordinates $\vek x$. However, for elements of quadrilateral or hexahedral shape the basis functions $\phi_k(\vek x)$ become too complicated. Also, part of the boundary of the domain can be curved. For example, if you mesh a region with a circular hole using straight triangles, as shown in {numref}`fig11-chap2`, the meshed circle is actually a polygon. This affects mesh convergence if the basis functions are of higher order (quadratic or higher) {cite}`Thomasset1981`.
 
 ```{figure-md} fig11-chap2
 
@@ -965,7 +965,7 @@ For the simplex elements of the previous subsection, but also for rectangles and
 A region with a circular hole meshed using straight triangles.
 ```
 
-These problems can be solved by defining the basis functions on a simple fixed reference element in a reference coordinate system. This is illustrated in Figure {numref}`fig12-chap2` for a triangular element, where we collect the actual coordinates in the column vector $\col x = (x_1,x_2)^T$ and the reference coordinates in the column vector $\col x_\text{ref}=(\xi,\eta)^T$. The basis functions are defined on the reference triangle using the reference coordinates, i.e. the basis functions become functions of the reference coordinates ($\phi_k(\col x_\text{ref})$) and are subsequently mapped onto the real element using the mapping $\col x(\col x_\text{ref})$. The mapping $\col x(\col x_\text{ref})$
+These problems can be solved by defining the basis functions on a simple fixed reference element in a reference coordinate system. This is illustrated in {numref}`fig12-chap2` for a triangular element, where we collect the actual coordinates in the column vector $\col x = (x_1,x_2)^T$ and the reference coordinates in the column vector $\col x_\text{ref}=(\xi,\eta)^T$. The basis functions are defined on the reference triangle using the reference coordinates, i.e. the basis functions become functions of the reference coordinates ($\phi_k(\col x_\text{ref})$) and are subsequently mapped onto the real element using the mapping $\col x(\col x_\text{ref})$. The mapping $\col x(\col x_\text{ref})$
 should be such that the approximation of the curved boundary is sufficiently accurate. Furthermore, the mapping function on each element must preserve continuity of the global basis functions. We will postpone the proposal of an easy to implement mapping function to the next subsection. First, we will focus on the basis functions defined on the reference element.
 
 ```{figure-md} fig12-chap2
@@ -975,7 +975,7 @@ should be such that the approximation of the curved boundary is sufficiently acc
 Mapping of a reference triangle onto a curved triangle in real space. $\xi\geq0$, $\eta\geq0$, $\xi+\eta\leq1$.
 ```
 
-The elements in real space do not have to be curved and the mapping from a reference element applies equally well to straight elements. We will therefore apply the mapping to all cases, even for the 1D elements. Therefore, we start from the 1D case, as illustrated in Figure {numref}`fig13-chap2`.
+The elements in real space do not have to be curved and the mapping from a reference element applies equally well to straight elements. We will therefore apply the mapping to all cases, even for the 1D elements. Therefore, we start from the 1D case, as illustrated in {numref}`fig13-chap2`.
 
 ```{figure-md} fig13-chap2
 
@@ -1000,7 +1000,7 @@ and therefore the linear element basis functions for the reference element depic
 Reference interval with two nodes.
 ```
 
-The quadratic basis functions Equation {eq}`eq51-chap2` or the reference element depicted in Figure {numref}`fig15-chap2` become in terms of $\xi$:
+The quadratic basis functions Equation {eq}`eq51-chap2` or the reference element depicted in {numref}`fig15-chap2` become in terms of $\xi$:
 
 $$
  \phi_1(\xi)=-\dfrac12(1-\xi)\xi,\quad\phi_2(\xi)=1-\xi^2,\quad\phi_3(\xi)=\dfrac12(1+\xi)\xi \label{eq:1Dquadraticinxi}
@@ -1013,7 +1013,7 @@ $$ (eq61-chap2)
 Reference interval with three nodes. Node 2 is positioned at $\xi=0$.
 ```
 
-For triangular elements we can restrict the linear and quadratic basis functions discussed in Section {numref}`Basis-functions-1D-2D-tet` to the reference triangle as shown in Figure {numref}`fig16-chap2`.
+For triangular elements we can restrict the linear and quadratic basis functions discussed in {numref}`Basis-functions-1D-2D-tet` to the reference triangle as shown in {numref}`fig16-chap2`.
 
 ```{figure-md} fig16-chap2
 
@@ -1048,7 +1048,7 @@ $$
 $$ (eq62-chap2)
 
 ````
-Using the result of Exercise {numref}`ex:2.19`, the expressions for $(\lambda_1,\lambda_2,\lambda_3)$ become:
+Using the result of {numref}`ex:2.19`, the expressions for $(\lambda_1,\lambda_2,\lambda_3)$ become:
 
 $$
 \begin{align*}
@@ -1061,7 +1061,7 @@ $$ (eq63-chap2)
 which can be used to define the linear basis functions $\phi_i=\lambda_i$, $i=1,2,3$ and the quadratic basis functions 
 as given by Equation {eq}`eq56-chap2`.
 
-For tetrahedral elements we can restrict the linear and quadratic basis functions discussed in Section {numref}`Basis-functions-1D-2D-tet` to the reference tetrahedron as shown in Figure {numref}`fig17-chap2`.
+For tetrahedral elements we can restrict the linear and quadratic basis functions discussed in {numref}`Basis-functions-1D-2D-tet` to the reference tetrahedron as shown in {numref}`fig17-chap2`.
 
 ```{figure-md} fig17-chap2
 
@@ -1102,7 +1102,7 @@ $$ (eq64-chap2)
 
 ````
 
-Using the result of Exercise {numref}`ex:2.20`, the expressions for $(\lambda_1,\lambda_2,\lambda_3,\lambda_4)$ become:
+Using the result of {numref}`ex:2.20`, the expressions for $(\lambda_1,\lambda_2,\lambda_3,\lambda_4)$ become:
 
 $$
 \begin{align*}
@@ -1116,7 +1116,7 @@ $$ (eq65-chap2)
 which can be used to define the linear basis functions $\phi_i=\lambda_i$, $i=1,2,3,4$ and the quadratic basis functions 
 as given by Equation {eq}`eq59-chap2`.
 
-For quadrilateral elements we use a square as the reference element, as illustrated in Figure {numref}`fig18-chap2`.
+For quadrilateral elements we use a square as the reference element, as illustrated in {numref}`fig18-chap2`.
 
 ```{figure-md} fig18-chap2
 
@@ -1125,7 +1125,7 @@ For quadrilateral elements we use a square as the reference element, as illustra
 Mapping of a reference quadrilateral (square) onto a curved quadrilateral in real space. $|\xi|\leq1$, $|\eta|\leq1$.
 ```
 
-The most simple basis functions on a quadrilateral that obey continuity are based on an element with only nodes in the four vertices as shown in Figure {numref}`fig19-chap2`. 
+The most simple basis functions on a quadrilateral that obey continuity are based on an element with only nodes in the four vertices as shown in {numref}`fig19-chap2`. 
 
 ```{figure-md} fig19-chap2
 
@@ -1146,7 +1146,7 @@ $$ (eq66-chap2)
 
 The basis functions are linear along lines parallel to the coordinate axis and quadratic along others. The basis functions are called bilinear and denoted by $Q_1$.
 
-Similarly, we can create biquadratic basis functions for the element with nine nodes shown in Figure {numref}`fig20-chap2`.
+Similarly, we can create biquadratic basis functions for the element with nine nodes shown in {numref}`fig20-chap2`.
 
 ```{figure-md} fig20-chap2
 
@@ -1174,7 +1174,7 @@ $$ (eq67-chap2)
 
 The basis functions are quadratic along lines parallel to the coordinate axis and fourth-order along others. The biquadratic basis functions are denoted by $Q_2$. It should be noted, that Equation {eq}`eq67-chap2` is not used in an actual program. The basis functions are generated as a product space from multiplying 1D basis functions.
 
-For hexahedral elements we use a cube as the reference element, as illustrated in Figure {numref}`fig21-chap2`.
+For hexahedral elements we use a cube as the reference element, as illustrated in {numref}`fig21-chap2`.
 
 ```{figure-md} fig21-chap2
 
@@ -1209,7 +1209,7 @@ $$ (eq68-chap2)
 
 where $\vek x_k$, $k=1,\dots,N$ are the coordinates of the nodal points in an element.
 This is called *isoparametric mapping* and the elements are called *isoparametric elements*. 
-The first example is a linear triangle (see Figure {numref}`fig22-chap2`). This mapped element is identical to the linear triangle of Figure {numref}`fig6-chap2`, however the basis functions are defined from the reference element. So, although the mapping is not required for approximating curved boundaries, in this way all elements in a finite element code can be handled in a similar way.
+The first example is a linear triangle (see {numref}`fig22-chap2`). This mapped element is identical to the linear triangle of {numref}`fig6-chap2`, however the basis functions are defined from the reference element. So, although the mapping is not required for approximating curved boundaries, in this way all elements in a finite element code can be handled in a similar way.
 
 
 ```{figure-md} fig22-chap2
@@ -1219,7 +1219,7 @@ The first example is a linear triangle (see Figure {numref}`fig22-chap2`). This 
 Mapping of a reference triangle onto a triangle in real space. Iso-parametric mapping (linear basis functions).
 ```
 
-The second example is the isoparametric mapping of the bilinear quadrilateral of Figure {numref}`fig19-chap2` (see Figure {numref}`fig23-chap2` for the mapped element). Defining basis functions of a quadrilateral with straight edges directly in $\vek x$ without mapping, like the triangle, would be much more difficult. Note, that the mapping is not required to approximate curved boundaries, but a technique to define the basis functions in an easy way. 
+The second example is the isoparametric mapping of the bilinear quadrilateral of {numref}`fig19-chap2` (see {numref}`fig23-chap2` for the mapped element). Defining basis functions of a quadrilateral with straight edges directly in $\vek x$ without mapping, like the triangle, would be much more difficult. Note, that the mapping is not required to approximate curved boundaries, but a technique to define the basis functions in an easy way. 
 
 
 ```{figure-md} fig23-chap2
@@ -1318,7 +1318,7 @@ $$
 The exercises show that the basis functions for the bilinear quadrilateral are *not polynomial functions in $(x,y)$*, in general. Only for the subcase of rectangularly shaped elements the basis functions are polynomials.
 
 The final three examples are the 1D quadratic interval, the 2D quadratic triangle and the 2D biquadratic quadrilateral, 
-as shown in Figures {numref}`fig24-chap2`,{numref}`fig25-chap2` and {numref}`fig26-chap2`. The quadratic interval mapping will be a subject of the Exercise {numref}`ex:2.29` below.
+as shown in {numref}`fig24-chap2`,{numref}`fig25-chap2` and {numref}`fig26-chap2`. The quadratic interval mapping will be a subject of {numref}`ex:2.29` below.
 An edge of the triangle and quadrilateral is curved if the middle node is not on the line connecting the vertex points. The mapping will be linear on an edge if the position of the middle node is halfway the connecting line of the two vertices.
 Note, that even if the edges are curved, the boundary might still not match the exact boundary. However, positioning the nodes on the exact boundary will introduce an error that is sufficiently small to not affect convergence rates [^4] {cite}`Thomasset1981`. 
 
@@ -1345,7 +1345,7 @@ The use of isoparametric elements in finite element codes is almost universal. S
 
 1. Adjacent elements match perfectly, i.e. there are no gaps and no overlap, due to the continuity of the basis functions $\phi_k(\vek x)$.
 1. Computation of the mapping and the gradients thereof can be performed efficiently, since the basis functions and the gradients thereof have already been computed for the interpolation of the primary variable (see also next subsection).
-2. A linear function in $\vek x$: $u=a+\vek b\cdot\vek x$ can be represented *exactly* (see Exercise {numref}`ex:2.26`).
+2. A linear function in $\vek x$: $u=a+\vek b\cdot\vek x$ can be represented *exactly* (see {numref}`ex:2.26`).
 
 ````{exercise}
 :label: ex:2.26
@@ -1575,10 +1575,10 @@ $$ (eq83-chap2)
 
 where the *integration points* and *weights* $(\col x_{\text{ref},{k}},w_k)$, $k=1,\dots,N_\text{g}$ are chosen such that the order of polynomials that can be integrated exactly is as high as possible. 
 
-In Table {numref}`table1-chap2` the values of $(\xi_k,w_k)$, $k=1,2,3$ on the reference interval $[-1,1]$ are given in analytical form. Note, that the integration points are symmetric around 0 and fall within the interval $[-1,1]$, all weights are positive and the sum is 2, the length of the interval. The integration points are the roots of the Legendre polynomials, hence the name Gauss-Legendre. The highest polynomial order that can be integrated exactly is $2N_\text{g}-1$. In practice we prefer to use tabulated data, since these are
+In {numref}`table1-chap2` the values of $(\xi_k,w_k)$, $k=1,2,3$ on the reference interval $[-1,1]$ are given in analytical form. Note, that the integration points are symmetric around 0 and fall within the interval $[-1,1]$, all weights are positive and the sum is 2, the length of the interval. The integration points are the roots of the Legendre polynomials, hence the name Gauss-Legendre. The highest polynomial order that can be integrated exactly is $2N_\text{g}-1$. In practice we prefer to use tabulated data, since these are
 available for much higher order. Analytical expressions are known up to $N_\text{g}=5$ {cite}`Weisstein1`.
 
-```{table} Gauss-Legendre integration points and weights on \([-1,1]\)
+```{table} Gauss-Legendre integration points and weights on $[-1,1]$
 :name: table1-chap2
 
 | $N_g$ | $\xi_k$                                          | $w_k$                                     | order |
@@ -1632,7 +1632,7 @@ where we have omitted the integrals on the Neumann boundary for simplicity. The 
 ````{exercise}
 :label: ex:2.32
 
- Verify, the latter statement. For that, consider a small mesh of six-node triangular elements with $P_2$ basis functions. Choose a single element from the mesh and study which of the nodal patches (see Figure {numref}`fig2-chap2`) have overlap for that element you have chosen.
+ Verify, the latter statement. For that, consider a small mesh of six-node triangular elements with $P_2$ basis functions. Choose a single element from the mesh and study which of the nodal patches (see {numref}`fig2-chap2`) have overlap for that element you have chosen.
  
 ````
 
@@ -1683,7 +1683,7 @@ Property 1 is useful if the sparse matrix is stored row-wise and property 2 for 
 (Chap2.7.3)=
 ### Dirichlet boundary conditions
 
-In Section {numref}`Chap2.5` it was discussed that Dirichlet conditions should be imposed on the discrete space $U_h$. A possibility to impose the Dirichlet condition on $U_h$ is to define the basis functions $\phi_k$ such, that they vanish on $\Gamma_\text{D}$ and define an element from $U_h$ as 
+In {numref}`Chap2.5` it was discussed that Dirichlet conditions should be imposed on the discrete space $U_h$. A possibility to impose the Dirichlet condition on $U_h$ is to define the basis functions $\phi_k$ such, that they vanish on $\Gamma_\text{D}$ and define an element from $U_h$ as 
 
 $$
 u_h(\vek x)=\sum_{k=1}^{N_{u}} u_k\phi_k(\vek x) + g(\vek x)
@@ -1694,8 +1694,8 @@ where the function $g(\vek x)=u_\text{D}$ for $\vek x$ on $\Gamma_\text{D}$.
 
 ````{exercise}
 :label: ex:2.34
-Show, that when using standard finite element basis functions obeying the Kronecker delta property, i.e. $\phi(\vek x_i)_k=\delta_{ij}$, the basis functions are indeed zero on the Dirichlet boundary $\Gamma_\text{D}$. Assume, that
- the positions of the velocity nodes $\vek x_i$, $i=1,\dots,N$ are not on $\Gamma_\text{D}$. 
+Show, that when using standard finite element basis functions obeying the Kronecker delta property, i.e. $\phi_k(\vek x_i)=\delta_{ki}$, the basis functions are indeed zero on the Dirichlet boundary $\Gamma_\text{D}$. Assume, that
+ the positions of the nodes $\vek x_i$, $i=1,\dots,N$ are not on $\Gamma_\text{D}$. 
 
 ````
 
@@ -1815,7 +1815,7 @@ Show that Equation {eq}`eq95-chap2` leads to the correct solution, i.e. $\mats{A
 After the assembly process and incorporating the Dirichlet boundary conditions, we end up with a system of linear equations to solve: Equation {eq}`eq92-chap2` or Equation {eq}`eq95-chap2`. The coefficient matrix is sparse. We use standard sparse matrix solvers for that. Two important types of sparse solvers are available: *direct solvers* and *iterative solvers*. Direct solvers are based on LU-decomposition, are quite robust, but the size of the problems that can be solved is limited due to the huge memory requirement for large 3D problems.
 Iterative solvers usually require much less memory than direct solvers, but it is not easy to get them to converge fast, if at all. For large 3D problems using iterative solvers is the only option.
 
-It goes beyond the scope of these lecture notes to discuss the details of the various solvers available. We refer to the literature (see Section {numref}`sec:further_reading`) to read more on this subject. 
+It goes beyond the scope of these lecture notes to discuss the details of the various solvers available. We refer to the literature (see {numref}`sec:further_reading`) to read more on this subject. 
 
 (sec:further_reading)=
 ## Further reading

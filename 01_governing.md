@@ -1,13 +1,13 @@
 
 # Governing equations 
 
-In this chapter we discuss the governing equations used throughout these lecture notes. As a starting point the three balance equations are derived for a single-component system. To complement these balances appropriate constitutive relations are needed as well as initial and boundary conditions to complete the mathematical formulation of the problem at hand. In the last part of this section special cases are considered resulting in the convection-diffusion and diffusion equations.
+In this chapter we discuss the governing equations used throughout these lecture notes. As a starting point the three balance equations are derived for a single-component system. To complement these balances appropriate constitutive relations are needed as well as initial and boundary conditions to complete the mathematical formulation of the problem at hand. In the last part of this chapter special (isothermal) cases are considered resulting in the Navier-Stokes and Stokes equations.
 
 ## Balance equations
 
 ### Balance of mass
 
-Consider the closed system as schematically depicted in Figure {numref}`fig1-chap1`. The system under consideration contains a homogeneous fluid in a closed volume $V$ with boundary $S$. An arbitrary volume $\Omega \in V$ with boundary $\Gamma$ and outer normal $\vek n$ is defined. In such a system we can define the number of kilo moles as $n$, the molecular mass as  $M$, the mass as $m$ where  $m = nM$, the density as $ \rho = m/V $  and finally the velocity $ {\vek u} $.
+Consider the closed system as schematically depicted in {numref}`fig1-chap1`. The system under consideration contains a homogeneous fluid in a closed volume $V$ with boundary $S$. An arbitrary volume $\Omega \in V$ with boundary $\Gamma$ and outer normal $\vek n$ is defined. In such a system we can define the number of kilo moles as $n$, the molecular mass as  $M$, the mass as $m$ where  $m = nM$, the density as $ \rho = m/V $  and finally the velocity $ {\vek u} $.
 
 ```{figure-md} fig1-chap1
 <img src="media/chap1/fig1-chap1.svg"  width="450px">
@@ -70,7 +70,7 @@ Similar as the mass was defined, now the momentum ${\vek p}$ in domain $\Omega$ 
 
 $${\vek p} = \IO \rho {\vek u} d\Omega. $$ (eq12-chap1)
 
-Balance of momentum implies that the change of momentum in $\Omega$ equals the total forces acting on the system. In general there are two kind of forces acting on the system, forces in the volume  i.e.
+Balance of momentum implies that the change of momentum in $\Omega$ equals the total forces acting on the system. In general there are two kinds of forces acting on the system, forces in the volume  i.e.
 
 $$\IO {\vek f} d\Omega,$$ (eq13-chap1)
 
@@ -100,7 +100,7 @@ and we again use the reasoning that the domain $\Omega$ is arbitrary, it should 
  $$ \pdif{\rho{\vek u}}{t} + \nabla \cdot (\rho{\vek u}{\vek u}) =
   {\vek f} + \nabla \cdot \ten \sigma^T, $$ (eq20-chap1)
 
-This equation can be simplified by applying the chain rule on the two terms of the left hand side yields
+This equation can be simplified by applying the chain rule on the two terms of the left hand side, which yields
 
  $$\rho \pdif{{\vek u}}{t} + \underbrace{{\vek u} \pdif{\rho}{t} +
 {\vek u}(\nabla \cdot \rho {\vek u})}_{={\vek 0}} + \rho{\vek u}\cdot(\nabla{\vek u}) =
@@ -234,7 +234,7 @@ The balance of mass, momentum and energy derived in the previous section are gen
 
   where $\vek k$ denotes the thermal heat conduction, which can be a two-tensor in general.
 
-These are the simplest constitutive formulations, but not all homogeneous materials obey these laws. Some materials show a time-dependence of stress on rate of deformation and/or a dependence of viscosity on pressure, temperature or rate of deformation. In the field of rheology a large class of  constitutive relations have been developed.
+These are the simplest constitutive formulations, but not all homogeneous materials obey these laws. Some materials show a time-dependence of stress on rate of deformation and/or a dependence of viscosity on pressure, temperature or rate of deformation. In the field of rheology a large class of constitutive relations has been developed.
 
 ## Isothermal conditions
 
