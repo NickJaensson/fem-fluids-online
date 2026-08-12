@@ -316,7 +316,7 @@ $$
  \int_\Omega\alpha\nao v\cdot\nao u\,d\Omega=\int_\Omega vf\,d\Omega-\int_{\Gamma_\text{N}}vh_\text{N}\,d\Gamma
 $$ (eq22-chap2)
 
-for all $v\in V$. This weak from is identical to the weak form obtained from minimization of the functional $I(u)$ in the previous section.
+for all $v\in V$. This weak form is identical to the weak form obtained from minimization of the functional $I(u)$ in the previous section.
 
 
 <a name="Remark:2.10"></a>
@@ -1802,7 +1802,7 @@ $$ (eq95-chap2)
 
 where $\mat I$ is an identity matrix of the size of the prescribed degrees $\cols{u}_{\text{p}}$. 
 Note, that the partitioning is not really needed and the original node-for-node sequence of degrees of freedom is kept, where all degrees (unknown and prescribed) keep their original position. A disadvantage of this approach, apart from the slightly bigger system to solve, is the addition of eigenvalue 1 with a multiplicity equal to the number of prescribed degrees of freedom. The user should be 
-aware of this of when analyzing the spectrum of the system matrix.
+aware of this when analyzing the spectrum of the system matrix.
 
 
 ````{exercise}

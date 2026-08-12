@@ -96,7 +96,7 @@ $$ (eq10-chap4)
 ````{admonition} Remark 4.1
 :class: note
 
-Although it is possible to use data measured in a simple shear flow directly for defining the function  $\eta(\dot\gamma)$, it is quite common to use “models“ to fit the actual shear data. Popular models are 
+Although it is possible to use data measured in a simple shear flow directly for defining the function  $\eta(\dot\gamma)$, it is quite common to use “models” to fit the actual shear data. Popular models are 
 
 $$
 \begin{alignat*}{3}
@@ -307,7 +307,7 @@ $$
   \end{pmatrix}\label{eq:gcol}
 $$ (eq25-chap4)
 
-with $\col{g_{k}}$ the column of size $d$ of the components of $\vek g_{k}(\vek u_h)$ with respect to a Cartesian coordinate system given by the unit vectors $\vek e_i$, $i=1,\dots,d$. The column vector $\col u$ is the vector of unknown velocities defined indentically to the Stokes equations (see Equation {eq}`eq24-chap3` (second matrix)). The system given by Equations {eq}`eq23-chap4` can now be written in a matrix form as follows
+with $\col{g_{k}}$ the column of size $d$ of the components of $\vek g_{k}(\vek u_h)$ with respect to a Cartesian coordinate system given by the unit vectors $\vek e_i$, $i=1,\dots,d$. The column vector $\col u$ is the vector of unknown velocities defined identically to the Stokes equations (see Equation {eq}`eq24-chap3` (second matrix)). The system given by Equations {eq}`eq23-chap4` can now be written in a matrix form as follows
 
 $$
 \begin{align*}
@@ -920,7 +920,7 @@ If you would use a stabilized element (see {numref}`Chap3.6`), which formulation
 ### Convergence of the Newton-Raphson iteration: lid-driven cavity flow
 
 We now solve the driven cavity problem using Newton-Raphson iteration. The
-iteration process for this problem using the Picard process is shown in {numref}`fig13-chap4`. Just replacing the Picard process with a Newton-Raphson process is insufficient and divergence is obtained. Apparently, the starting vector obtained using a Stokes problem is outside the convergence window of the Newton-Raphson process for this problem. Hence, we need to get closer to the actual solution of the problem to obtain convergence of the Newton-Raphons iteration process. We can use Picard iteration for that, since we have shown that this is a converging process for this problem. In {numref}`fig19-chap4` we show three different iteration processes:
+iteration process for this problem using the Picard process is shown in {numref}`fig13-chap4`. Just replacing the Picard process with a Newton-Raphson process is insufficient and divergence is obtained. Apparently, the starting vector obtained using a Stokes problem is outside the convergence window of the Newton-Raphson process for this problem. Hence, we need to get closer to the actual solution of the problem to obtain convergence of the Newton-Raphson iteration process. We can use Picard iteration for that, since we have shown that this is a converging process for this problem. In {numref}`fig19-chap4` we show three different iteration processes:
 
 1. only Picard iteration (the data from {numref}`fig13-chap4`),
 
@@ -928,7 +928,7 @@ iteration process for this problem using the Picard process is shown in {numref}
 
 3. a process of nine Picard iterations followed by Newton-Raphson.
 
-The second one diverges. The third one, however, converges fast as might be expected from the Newton-Raphson theory. After the switch from Picard to Newton-Raphson there is an adaptation with relatively large differences between iterations, but still turns into a fast converging process for the third case. Note, that also here the pressure difference between iteration stops converging and remains at the same level similar to the Picard scheme due to precision loss. The velocity difference also stops converging, but this is close 
+The second one diverges. The third one, however, converges fast as might be expected from the Newton-Raphson theory. After the switch from Picard to Newton-Raphson there is an adaptation with relatively large differences between iterations, but still turns into a fast converging process for the third case. Note, that also here the pressure difference between iteration stops converging and remains at the same level similar to the Picard scheme due to precision loss. The velocity difference also stops converging, but this is close to machine precision.
 
 
 ```{figure-md} fig19-chap4

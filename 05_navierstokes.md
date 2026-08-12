@@ -81,7 +81,7 @@ $$
 \end{alignat*}
 $$ (eq6-chap5)
 
-Although any steady flow must obey these equations, it doesn't mean that a solution of these equations is stable. Sometimes steady solutions cannot be maintained because very small perturbation grow in time. These solutions are *unstable*. For example for a flow past a cylinder at low flow rates, steady solutions exist. For higher flow rates, however, the flow becomes unstable and the so-called time-periodic vortex shedding phenomenon appears {cite}`Tritton1988`. 
+Although any steady flow must obey these equations, it doesn't mean that a solution of these equations is stable. Sometimes steady solutions cannot be maintained because very small perturbations grow in time. These solutions are *unstable*. For example for a flow past a cylinder at low flow rates, steady solutions exist. For higher flow rates, however, the flow becomes unstable and the so-called time-periodic vortex shedding phenomenon appears {cite}`Tritton1988`. 
 
 Introducing a characteristic velocity $U$ and characteristic length scale $L$ for a particular flow problem, we can scale the steady Navier-Stokes equations using
 
@@ -202,7 +202,7 @@ $$
 \end{align*}
 $$ (eq15-chap5)
 
-Note, that the time-derivative in Equation {eq}`eq14-chap5` (first equation) is just an ordinary one, i.e. not a partial derivative. Also note, that the tensors $\ten M_{km}$ are proportional to the indentity tensor with a proportionality factor given by
+Note, that the time-derivative in Equation {eq}`eq14-chap5` (first equation) is just an ordinary one, i.e. not a partial derivative. Also note, that the tensors $\ten M_{km}$ are proportional to the identity tensor with a proportionality factor given by
 
 $$
       M_{km}= \int_\Omega \rho \phi_k\phi_m\,d\Omega, \qquad
@@ -845,7 +845,7 @@ where $Q(z)=(1+\frac12z)/(1-\frac12z)$ is the *amplification factor*. The (absol
 Stability region (shaded) of the trapezoidal method.
 ```
 
-For stability the time step $\Delta t$ must be such that all values of $z=\lambda_i\Delta t$, $i=1,2,\dots,N$ are in the stability region. The whole left-half plane ($z\in\mathbb{C}^-$) is stable. The trapezoidal method is *unconditionally stable*, since it is stable for any time-step $\Delta t$ (provided $\mathit{Re}(\lambda_i)\leq0$). The trapezoidal method is suited for problems with large eigenvalues (stiff problems), but some care need to 
+For stability the time step $\Delta t$ must be such that all values of $z=\lambda_i\Delta t$, $i=1,2,\dots,N$ are in the stability region. The whole left-half plane ($z\in\mathbb{C}^-$) is stable. The trapezoidal method is *unconditionally stable*, since it is stable for any time-step $\Delta t$ (provided $\mathit{Re}(\lambda_i)\leq0$). The trapezoidal method is suited for problems with large eigenvalues (stiff problems), but some care needs to 
 be given to the handling of initial conditions, since
 
 $$
@@ -857,7 +857,7 @@ i.e. the amplification factor tends to -1 for very large value of $\lambda\Delta
 <a name="Remark:5.8"></a>
 ```{admonition} Remark 5.8
 
-The stability region of the trapezoidal method is the left-half plane. The right-half place is unstable. The two regions are separated by the imaginary axis, on which $|Q(z)|=1$. These stability regions conform to the stability behavior of the real system and can be useful for detection of physical instabilities.
+The stability region of the trapezoidal method is the left-half plane. The right-half plane is unstable. The two regions are separated by the imaginary axis, on which $|Q(z)|=1$. These stability regions conform to the stability behavior of the real system and can be useful for detection of physical instabilities.
 
 ```
 
@@ -936,7 +936,7 @@ i.e. the amplification factor tends to $-(1-\theta)/\theta$ for very large value
 <a name="Remark:5.10"></a>
 ```{admonition} Remark 5.10
 
-The region of absolute stability of the $\theta$-method for $\theta>\frac12$ is the outside region of the circle having it's center at $z=1/(2\theta-1)$ and a radius of $1/(2\theta-1)$.
+The region of absolute stability of the $\theta$-method for $\theta>\frac12$ is the outside region of the circle having its center at $z=1/(2\theta-1)$ and a radius of $1/(2\theta-1)$.
 
 ```
 
@@ -1042,7 +1042,7 @@ $$
 \end{align*}
 $$ (eq74-chap5)
 
-Like the trapezoidal method, the $\theta$-method violates the correct initial conditions for Navier-Stokes the pressure field. Why? How can you circumvent this problem?
+Like the trapezoidal method, the $\theta$-method violates the correct initial conditions for Navier-Stokes for the pressure field. Why? How can you circumvent this problem?
 
 
 ````
@@ -1154,5 +1154,5 @@ driven cavity problem with the Navier-Stokes equations. $\textit{Re}=1000$, $N=1
 
 
 
-[^1]: We show the results up to time $t=300$. For larger times when the pressure differences becomes smaller, small pressure oscillations show up, that can be removed by using the $\theta$-method with a value of slighly larger than $\frac12$.
+[^1]: We show the results up to time $t=300$. For larger times when the pressure differences become smaller, small pressure oscillations show up, that can be removed by using the $\theta$-method with a value of slightly larger than $\frac12$.
 [^2]: This can also be verified by substituting the steady state solution for the initial solution $(\vek u_0,p_0)$ and show that the time-dependent never comes out of numerical noise.

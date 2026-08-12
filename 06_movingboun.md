@@ -56,7 +56,7 @@ f = \hat f(\vek x,t)
 $$ (eq3-chap6)
 
 In the following we will call $\col{\xi}$ the grid coordinate system, or simply the
-grid. In practise, the grid represents the moving mesh and the components of $\col{\xi}$ might be identified  on elementlevel with the reference coordinates of an element or with the coordinates of the mesh at a previous fixed time. However, any other (curvilinear) coordinate system will suffice, as long as all material points in the domain $\Omega(t)$ are represented by unique corresponding grid coordinates.
+grid. In practise, the grid represents the moving mesh and the components of $\col{\xi}$ might be identified  on element level with the reference coordinates of an element or with the coordinates of the mesh at a previous fixed time. However, any other (curvilinear) coordinate system will suffice, as long as all material points in the domain $\Omega(t)$ are represented by unique corresponding grid coordinates.
 
 The mapping $\hat{\vek x}(\col{\xi},t)$ is quite general and only needs to be a one-to-one mapping (invertable) and the mapping of the boundary $\Gamma_\xi$ onto $\Gamma(t)$ needs to be such, that the part of boundary that is 
 modeled as a material boundary, is tracked correctly.
@@ -236,7 +236,7 @@ $$
  \vek u=\dot\epsilon(\vek e_1-\vek e_2),\qquad \dot\epsilon>0
 $$ (eq19-chap6)
 
-and consider a material boundary of circular shape, initially. During deformation the circle will be deformed and  the shape becomes elliptical with the major axis in $x_1$-direction and the minor axis in $x_2$-direction. The initial circle is “meshed“ using elements of equal size. Where is the highest concentration of nodes of the mesh when using a 1. Lagrangian motion of the boundary, 2. motion normal to the boundary only? 
+and consider a material boundary of circular shape, initially. During deformation the circle will be deformed and  the shape becomes elliptical with the major axis in $x_1$-direction and the minor axis in $x_2$-direction. The initial circle is “meshed” using elements of equal size. Where is the highest concentration of nodes of the mesh when using a 1. Lagrangian motion of the boundary, 2. motion normal to the boundary only? 
 
 ````
 
@@ -385,7 +385,7 @@ as if it is a virtual membrane with a planar stress state. For the simplest
 case, the stress state is isotropic, and given by a single value $\sigma$, the
 surface tension (coefficient). The surface tension $\sigma$ can be/is a function of temperature and possibly surfactant concentration on the boundary, but usually not a direct function of the area deformation. 
 
-The surface tension affects the traction the fluid “feels“. In {numref}`fig6-chap6` we have depicted a part of the Neumann boundary $\Gamma_\text{N}$ for a 2D flow, and a zoom of an infinitesimal part of the boundary $ds$. The boundary has been separated from the bulk fluid in $\Omega$. This small part of the boundary must be in equilibrium, i.e.
+The surface tension affects the traction the fluid “feels”. In {numref}`fig6-chap6` we have depicted a part of the Neumann boundary $\Gamma_\text{N}$ for a 2D flow, and a zoom of an infinitesimal part of the boundary $ds$. The boundary has been separated from the bulk fluid in $\Omega$. This small part of the boundary must be in equilibrium, i.e.
 
 $$
   -\ten \sigma\cdot\vek n\,ds+\vek t_\text{N}\,ds + \sigma \vek t|_{s+ds} -
@@ -684,7 +684,7 @@ Assume the flow is steady. Show, that the radius at the exit curve $C_6$ is $R_\
 Assume the flow is unsteady. The radius at the exit curve $C_6$ $R_\text{exit}$ is a function of time. Explain, how this is possible with $u_r=0$ on curve $C_6$?
 ````
 
-In {numref}`fig19-chap6` the downstream radius $R_\text{exit}$ is a function of time. We start from the straight exit thread at draw ratio $\DR=10$. We see oscillations, but they damp and eventually a steady spin profile is obtained. At time $t=160$ we increase the draw ratio to 14 and the oscillation amplitude increases but damp again, but less rapidly than for the lower $\DR$ value. At time $t=320$ the draw ratio is increased to $\DR=16$ and the oscillations do not damp anymore. We are at a turning point from stable spinning to unstable spinning. Increasing the draw ratio further to $\DR=18$, leads to an increase in amplitude of the oscillations until it saturates to some large finite value. This phenomena is called *draw resonance* and severely limits the production of thin fibers.
+In {numref}`fig19-chap6` the downstream radius $R_\text{exit}$ is a function of time. We start from the straight exit thread at draw ratio $\DR=10$. We see oscillations, but they damp and eventually a steady spin profile is obtained. At time $t=160$ we increase the draw ratio to 14 and the oscillation amplitude increases but damps again, but less rapidly than for the lower $\DR$ value. At time $t=320$ the draw ratio is increased to $\DR=16$ and the oscillations do not damp anymore. We are at a turning point from stable spinning to unstable spinning. Increasing the draw ratio further to $\DR=18$, leads to an increase in amplitude of the oscillations until it saturates to some large finite value. This phenomenon is called *draw resonance* and severely limits the production of thin fibers.
 
 ```{figure-md} fig19-chap6
 

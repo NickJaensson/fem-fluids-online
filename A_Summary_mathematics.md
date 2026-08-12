@@ -234,7 +234,7 @@ $$
    \oint_C \vek v\cdot\,\vek t\,ds=\int_A(\nao\times\vek v)\cdot\vek n\,dA,
 $$ (eq5-A)
 
-where $\vek t$ is the tangential vector and $\vek n$ is the normal vector of the surface $A$, both corresponding to the direction of the line integral according to {numref}`fig1-appendix` (right-handrule for the direction of $\vek n$.).
+where $\vek t$ is the tangential vector and $\vek n$ is the normal vector of the surface $A$, both corresponding to the direction of the line integral according to {numref}`fig1-appendix` (right-hand rule for the direction of $\vek n$.).
 
 ```{figure-md} fig1-appendix
 

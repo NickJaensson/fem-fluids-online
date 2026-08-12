@@ -4,7 +4,7 @@
 In this chapter we consider the flow of incompressible Newtonian fluids where inertia can be neglected. These flows can be modelled by the Stokes equations, Equations {eq}`eq49-chap1`. Typical applications
 where the Stokes equations can be useful are: flows of highly viscous fluids, such as in the mixing of molten polymers, and flows at very small length scales, such as suspensions.
 
-The finite element discretization of the Stokes equations requires basis functions for both the velocity and pressure fields. This is a non-trivial problem, since the incompressibility constraint Equation {eq}`eq49-chap1` (second equation) does not involve the pressure field. Straightforward application of, for example, equal order basis functions leads to an unstable system. In fact, this so-called *mixed* approximation requires a compatibility condition to be safisfied. The objective of this chapter is to discuss the basic problems and present discretizations that are stable for the Stokes equations and can also be used for the extension to generalized Newtonian fluid models, the Navier-Stokes equations and to viscoelastic fluids. 
+The finite element discretization of the Stokes equations requires basis functions for both the velocity and pressure fields. This is a non-trivial problem, since the incompressibility constraint Equation {eq}`eq49-chap1` (second equation) does not involve the pressure field. Straightforward application of, for example, equal order basis functions leads to an unstable system. In fact, this so-called *mixed* approximation requires a compatibility condition to be satisfied. The objective of this chapter is to discuss the basic problems and present discretizations that are stable for the Stokes equations and can also be used for the extension to generalized Newtonian fluid models, the Navier-Stokes equations and to viscoelastic fluids. 
 
 ## Problem formulation
 
@@ -92,7 +92,7 @@ Argue, that also for the boundary condition in normal direction (item 3 of [Rema
 ````
 
 We should note here, that a solution fulfilling the PDE is called a *classical* or *strong solution*. In order for this solution to be called classical, the right-hand side $\vek f$ needs to be a continuous function and the solution $\vek u$ needs to have continuous second-order derivatives. If this requirement can't be met, for example
-$\vek f$ contains jumps in space or the boundary is not smooth enough, we needs to enlarge the solution space by fulfilling the PDE in a weak sense and turn to the so-called *weak formulation* of the PDE. In the next section we will present a weak formulation of the Stokes equations.
+$\vek f$ contains jumps in space or the boundary is not smooth enough, we need to enlarge the solution space by fulfilling the PDE in a weak sense and turn to the so-called *weak formulation* of the PDE. In the next section we will present a weak formulation of the Stokes equations.
 
 (Chap3.2)=
 ## Weak formulation
@@ -135,7 +135,7 @@ $$ (eq6-chap3)
 
 Assuming that a strong solution for $\vek u$ and $p$ exists that fulfills the PDE, the formulation in Equations {eq}`eq5-chap3` is fully equivalent to the original PDE. This is due to the fundamental lemma of variational calculus (see {numref}`chap2.3`). However, the (weak) formulation in Equations {eq}`eq5-chap3` allows solutions that go beyond the classical solution space. The reason is that the integral formulation only requires the integrals to exist, allowing discontinuous functions. For example, $\vek f$ can now have jumps in space and the second derivatives of $\vek u$ only needs to be (square) integrable. However, for application to finite elements these function requirements are still too high.
 
-In order to lower the function requirements, we partially integrate the weak form of the momentum balance Equation {eq}`eq5-chap3` (first eqaution). For that, we use Equation {eq}`eq3-A` (9th equation) to find that
+In order to lower the function requirements, we partially integrate the weak form of the momentum balance Equation {eq}`eq5-chap3` (first equation). For that, we use Equation {eq}`eq3-A` (9th equation) to find that
 
 $$
 \begin{align*}
@@ -247,7 +247,7 @@ $$
 \end{multline*}
 $$ (eq13-chap3)
 
-i.e. searching for a minimum in $\vek u$ and a maximum in $p$, hence we're looking for the stationary point in “a horse's saddle”. Comparing Equation {eq}`eq13-chap3`with Equation {eq}`eq12-chap3`, we see that the pressure field $p$ can be associated with a *Lagrange multiplier* field for imposing the incompressibility constraint.
+i.e. searching for a minimum in $\vek u$ and a maximum in $p$, hence we're looking for the stationary point in “a horse's saddle”. Comparing Equation {eq}`eq13-chap3` with Equation {eq}`eq12-chap3`, we see that the pressure field $p$ can be associated with a *Lagrange multiplier* field for imposing the incompressibility constraint.
 ```
 
 <a name="Remark:3.6"></a>
@@ -675,7 +675,7 @@ $$
    \nao\cdot\vek u_h=0, \quad \text{for all }\vek x\in \Omega
 $$
 
-i.e. the volume rate-of-change is zero in each point of the domain. In {numref}`fig4-chap3` the $4\times4$ lower-left corner of an $N\times N$ mesh is shown. Starting from the lower-left corner, the velocities on the wall of the two elements in the corner are zero. The velocity in the internal node (common to the two elements) can only be upwards in order for the red element to not change it's volume. Similarly the velocity in that node can only be horizontal in order for the blue element to not change it's volume. Therefore the only possibility is the velocity vector to be zero in that node. The same procedure then can be applied to all elements one-by-one and therefore all nodal velocities in the complete mesh must be zero.
+i.e. the volume rate-of-change is zero in each point of the domain. In {numref}`fig4-chap3` the $4\times4$ lower-left corner of an $N\times N$ mesh is shown. Starting from the lower-left corner, the velocities on the wall of the two elements in the corner are zero. The velocity in the internal node (common to the two elements) can only be upwards in order for the red element to not change its volume. Similarly the velocity in that node can only be horizontal in order for the blue element to not change its volume. Therefore the only possibility is the velocity vector to be zero in that node. The same procedure then can be applied to all elements one-by-one and therefore all nodal velocities in the complete mesh must be zero.
 
 ```{figure-md} fig4-chap3
 
@@ -711,7 +711,7 @@ Show, that for an $N\times N$ mesh of $Q_1$-$P_0$ quadrilateral elements the num
 
 ````
 
-From [Exercise 3.14](#ex:3.14) we find that $n_u-n_p=(N-1)(N-3)$. Hence, $n_u\geq n_p$ for $N\geq3$ and the counting argument for stability is fulfilled, except for a very low number of elements. However, this element suffers from a severe spurious pressure mode taking the form of $+1$ in one element and $-1$ in it's neighbours (see {cite}`Gunzburger1989`, {cite}`Elman2014` and the references therein). This mode is called a *checkerboard mode* for obvious reasons (see {numref}`fig7-chap3`). 
+From [Exercise 3.14](#ex:3.14) we find that $n_u-n_p=(N-1)(N-3)$. Hence, $n_u\geq n_p$ for $N\geq3$ and the counting argument for stability is fulfilled, except for a very low number of elements. However, this element suffers from a severe spurious pressure mode taking the form of $+1$ in one element and $-1$ in its neighbours (see {cite}`Gunzburger1989`, {cite}`Elman2014` and the references therein). This mode is called a *checkerboard mode* for obvious reasons (see {numref}`fig7-chap3`). 
 
 ```{figure-md} fig7-chap3
 
@@ -876,7 +876,7 @@ Three-dimensional $Q_2$-$Q_1$ hexahedral element (Taylor-Hood).
 
 The Taylor-Hood family can also be extended to higher-order polynomials {cite}`Boffi2013`.
 
-The Taylor-Hood elements are optimally accurate (see {numref}`Chap3.7.1`) with a relatively low number of degrees of freedom. However, the mass balance (incompressibility) is not fulfilled exactly on elementlevel:
+The Taylor-Hood elements are optimally accurate (see {numref}`Chap3.7.1`) with a relatively low number of degrees of freedom. However, the mass balance (incompressibility) is not fulfilled exactly on element level:
 
 $$
   \int_{\Omega_\text{e}} \nao\cdot\vek u_h\,d\Omega=\int_{\Gamma_\text{e}}\vek n\cdot\vek u_h\,d\Gamma\neq 0
@@ -1293,7 +1293,7 @@ Error norms $e_u^h$ and $e_p^h$ for the $Q_2P_0$ element as compared to the $Q_2
 The pressure stabilized elements ($P_1$-$P_1$ and $Q_1$-$Q_1$) have polynomial degrees of $k=1$ and $m=1$. Optimal convergence would mean $e_u^h=\mathcal{O}(h^2)$ and
 $e_p^h=\mathcal{O}(h^2)$. However, the pressure space is projected on a space that is one order lower ($P_0$). Therefore, from the theory of errors it is expected that the rate of convergence for the pressure solution $e_p^h=\mathcal{O}(h)$ {cite}`Dohrmann2004`. In {numref}`fig28-chap3` we show the errors as obtained in the test problem. We also show again the results of the MINI element.
 We clearly see that $e_u^h$ is according to the theory, but the slope of the pressure error is better than the theory would predict (slope around 1.7). We see also that the convergence *rate* of the stabilized elements is very close to the MINI element. The pressure solution seems to be somewhat more accurate for the stabilized elements, though (more than a factor of two for the test problem). This is consistent with the results in {cite}`Dohrmann2004`.
-In {cite}`Dohrmann2004` it is also found that the “superconvergence” of the pressure is only presence in the lowest order elements ($P_1$-$P_1$ and $Q_1$-$Q_1$). The convergence rate for the pressure of the higher order elements (such as $P_2$-$P_2$ and $Q_2$-$Q_2$ and beyond), is according to the theory.
+In {cite}`Dohrmann2004` it is also found that the “superconvergence” of the pressure is only present in the lowest order elements ($P_1$-$P_1$ and $Q_1$-$Q_1$). The convergence rate for the pressure of the higher order elements (such as $P_2$-$P_2$ and $Q_2$-$Q_2$ and beyond), is according to the theory.
 
 
 ```{figure-md} fig28-chap3
