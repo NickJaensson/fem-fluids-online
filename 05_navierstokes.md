@@ -778,7 +778,7 @@ $$
   u_{n+1}=\frac1{1-\lambda\Delta t}u_n=Q(\lambda\Delta t)u_n,\qquad n=0,1,2,\dots
 $$ (eq56-chap5)
 
-where $Q(z)=1/(1-z)$ is the *amplification factor*. The (absolute) stability region is given by $|Q(z)|<1$ in the complex plane ($z\in\mathbb{C}$). The stability region is shown in {numref}`fig9-chap5`.
+where $Q(z)$ is the *amplification factor*, whose form depends on the time-integration method. For the backward Euler method $Q(z)=1/(1-z)$. The (absolute) stability region is given by $|Q(z)|<1$ in the complex plane ($z\in\mathbb{C}$). The stability region is shown in {numref}`fig9-chap5`.
 
 ```{figure-md} fig9-chap5
 
@@ -836,7 +836,7 @@ $$
   u_{n+1}=\frac{1+\frac12\lambda\Delta t}{1-\frac12\lambda\Delta t}u_n=Q(\lambda\Delta t)u_n,\qquad n=0,1,2,\dots
 $$ (eq61-chap5)
 
-where $Q(z)=(1+\frac12z)/(1-\frac12z)$ is the *amplification factor*. The (absolute) stability region is given by $|Q(z)|<1$ in the complex plane ($z\in\mathbb{C}$). The stability region is shown in {numref}`fig10-chap5`.
+where $Q(z)=(1+\frac12z)/(1-\frac12z)$ is the *amplification factor* for the trapezoidal method. The (absolute) stability region is given by $|Q(z)|<1$ in the complex plane ($z\in\mathbb{C}$). The stability region is shown in {numref}`fig10-chap5`.
 
 ```{figure-md} fig10-chap5
 
@@ -909,7 +909,7 @@ $$
  Q(z)=\frac{1+(1-\theta)z}{1-\theta z}
 $$ (eq67-chap5)
 
-is the *amplification factor*. The (absolute) stability region is given by $|Q(z)|<1$ in the complex plane ($z\in\mathbb{C}$). The stability region is shown in {numref}`fig11-chap5` for two values of $\theta$.
+is the *amplification factor* for the $\theta$-method. The (absolute) stability region is given by $|Q(z)|<1$ in the complex plane ($z\in\mathbb{C}$). The stability region is shown in {numref}`fig11-chap5` for two values of $\theta$.
 
 ```{figure-md} fig11-chap5
 
