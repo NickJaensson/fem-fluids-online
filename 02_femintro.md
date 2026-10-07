@@ -169,13 +169,15 @@ with $v(\vek x)=0$ on $\Gamma_\text{D}$.
 
 ````{exercise}
 :label: ex:2.2
-Show that if $u$ minimizes $I$, the minimum value is
+Show that for the case of homogeneous Dirichlet
+boundary conditions ($u_\text{D}=0$),
+if $u$ minimizes $I$, the minimum value is
 
 $$
     I(u) = - \frac{1}2\int_\Omega\alpha\nao u\cdot\nao u\,d\Omega
 $$
 
- ````
+````
 
 <a name="Remark:2.6"></a>
 ```{admonition} Remark 2.6
