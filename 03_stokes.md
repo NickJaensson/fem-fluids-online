@@ -510,7 +510,7 @@ $$
 \begin{align*}
    A^{km}_{ij}&=\vek e_i\cdot\ten A_{km}\cdot\vek e_j=
    \int_\Omega \mu (\phi_{k,\ell}\phi_{m,\ell}\delta_{ij}+\phi_{m,i}\phi_{k,j})\,d\Omega\\
-   b^{km}_i&=\vek e_i\cdot\vek b_{km}=\int_\Omega \psi_k\phi_{m,i}\,d\Omega
+   b^{km}_i&=\vek e_i\cdot\vek b_{km}=-\int_\Omega \psi_k\phi_{m,i}\,d\Omega
 \end{align*}
 $$ (eq25-chap3)
 
@@ -541,7 +541,7 @@ assuming that appropriate boundary conditions have been imposed to suppress glob
 ````{exercise}
 :label: ex:3.11
 
-Argue why $-\mat{B^T}$ is called the *discrete gradient* (matrix) and $-\mat{B}$ the *discrete divergence* (matrix).
+Argue why $\mat{B^T}$ is called the *discrete gradient* (matrix) and $-\mat{B}$ the *discrete divergence* (matrix).
 
 ````
 
